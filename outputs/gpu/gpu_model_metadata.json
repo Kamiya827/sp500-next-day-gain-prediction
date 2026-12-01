@@ -1,0 +1,24 @@
+{
+  "trial": 149,
+  "params": {
+    "objective": "binary:logistic",
+    "eval_metric": "aucpr",
+    "device": "cuda",
+    "tree_method": "hist",
+    "seed": 133,
+    "nthread": 4,
+    "eta": 0.18443076635373007,
+    "max_depth": 9,
+    "min_child_weight": 14.941530013997339,
+    "subsample": 0.694917760363605,
+    "colsample_bytree": 0.5995663370905229,
+    "lambda": 38.75929780990336,
+    "alpha": 93.17483312429682,
+    "gamma": 9.100347998598352
+  },
+  "best_round": 783,
+  "threshold": 0.2,
+  "training_seconds": 3.2758045000000493,
+  "device": "cuda:0",
+  "xgboost_version": "3.4.1"
+}
