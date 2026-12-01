@@ -17,7 +17,7 @@ def build_targets(df):
     sessions = calendar.sessions_in_range(df["date"].min(), df["date"].max())
     sessions = sessions.tz_localize(None)
     # NYSE closed for Jimmy Carter's national day of mourning
-    sessions = sessions.drop(pd.Timestamp("2025-01-09"))
+    sessions = sessions.drop(pd.Timestamp("2025-01-09"), errors="ignore")
     next_sessions = pd.Series(sessions[1:], index=sessions[:-1])
 
     expected_next = df["date"].map(next_sessions)

@@ -1,14 +1,18 @@
 from pathlib import Path
+import argparse
 
 import pandas as pd
 
 from build_targets import build_targets
 from build_features import build_features
 from filter_membership import filter_membership
+from recover_tickers import recover_tickers
+from filter_price_quality import filter_price_quality
 
 
 PROCESSED_DIR = Path("data/processed")
-OUTPUT_PATH = Path("data/interim/pilot_modeling_dataset.csv")
+MEMBERSHIP_PATH = Path("data/membership/sp500_membership.csv")
+OUTPUT_DIR = Path("data/interim")
 
 FEATURE_COLUMNS = [
     "return_1d",
@@ -21,6 +25,10 @@ FEATURE_COLUMNS = [
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--recover-tickers", action="store_true")
+    args = parser.parse_args()
+
     paths = sorted(PROCESSED_DIR.glob("*.csv"))
 
     if not paths:
@@ -31,9 +39,20 @@ def main():
         ignore_index=True,
     )
 
-    labeled = build_targets(prices)
+    membership = pd.read_csv(MEMBERSHIP_PATH)
+
+    quality_prices = filter_price_quality(prices)
+    labeled = build_targets(quality_prices)
     featured = build_features(labeled)
-    filtered = filter_membership(featured)
+
+    if args.recover_tickers:
+        filtered = recover_tickers(featured, membership)
+        output_path = OUTPUT_DIR / "modeling_dataset_recovered.csv"
+    else:
+        filtered = filter_membership(featured, membership)
+        filtered["source_ticker"] = filtered["ticker"]
+        filtered["ticker_recovered"] = False
+        output_path = OUTPUT_DIR / "modeling_dataset.csv"
 
     modeling = filtered.dropna(
         subset=FEATURE_COLUMNS + ["target"]
@@ -43,17 +62,24 @@ def main():
         ["date", "ticker"]
     ).reset_index(drop=True)
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    modeling.to_csv(OUTPUT_PATH, index=False)
+    if modeling.duplicated(["ticker", "date"]).any():
+        raise ValueError("Duplicate modeling observations")
 
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    modeling.to_csv(output_path, index=False)
+
+    print("Ticker recovery enabled:", args.recover_tickers)
     print("Original rows:", len(prices))
     print("After membership filtering:", len(filtered))
     print("Modeling rows:", len(modeling))
+    print("Modeling tickers:", modeling["ticker"].nunique())
+    print("Recovered modeling rows:", modeling["ticker_recovered"].sum())
     print("Positive labels:", (modeling["target"] == 1).sum())
     print("Negative labels:", (modeling["target"] == 0).sum())
+    print("Positive label rate:", modeling["target"].mean())
     print("Duplicate ticker-date rows:",
           modeling.duplicated(["ticker", "date"]).sum())
-    print("Saved:", OUTPUT_PATH)
+    print("Saved:", output_path)
 
 
 if __name__ == "__main__":

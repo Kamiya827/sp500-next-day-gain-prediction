@@ -1,0 +1,4 @@
+ticker,action,valid_from,reason
+AMCR,truncate,2019-06-11,Unreliable price and volume history before regular trading
+SW,truncate,2024-07-08,Unreliable price and volume history before merger transition
+PARA,exclude,,Unreliable prices and corporate action history

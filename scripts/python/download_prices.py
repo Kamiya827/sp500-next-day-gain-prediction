@@ -3,11 +3,14 @@ from pathlib import Path
 
 import pandas as pd
 import yfinance as yf
+import argparse
+import time
 
 
 START_DATE = "2016-01-01"
 END_DATE = "2026-01-01"
 RAW_DIR = Path("data/raw")
+MEMBERSHIP_PATH = Path("data/membership/sp500_membership.csv")
 
 
 def download_ticker(ticker):
@@ -26,7 +29,7 @@ def download_ticker(ticker):
                 return {"ticker": ticker, "status": "up_to_date", "error": ""}
     try:
         df = yf.download(
-            ticker,
+            ticker.replace(".", "-"),
             start=start_date,
             end=END_DATE,
             auto_adjust=False,
@@ -80,13 +83,40 @@ def download_ticker(ticker):
 
 
 if __name__ == "__main__":
-    tickers = ["AAPL", "MSFT", "NVDA", "GOOGL"]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--full", action="store_true")
+    parser.add_argument("--limit", type=int, default=None)
+    args = parser.parse_args()
 
-    results = [download_ticker(ticker) for ticker in tickers]
+    if args.full:
+        membership = pd.read_csv(MEMBERSHIP_PATH)
+        tickers = sorted(membership["ticker"].dropna().unique())
+    else:
+        tickers = ["AAPL", "MSFT", "NVDA", "GOOGL"]
+
+    if args.limit is not None:
+        tickers = tickers[:args.limit]
 
     log_dir = Path("outputs/logs")
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    pd.DataFrame(results).to_csv(
-        log_dir / "download_manifest.csv", index=False
-    )
+    manifest_path = log_dir / "download_manifest.csv"
+
+    if manifest_path.exists():
+        results = pd.read_csv(manifest_path).to_dict("records")
+    else:
+        results = []
+
+    print(f"Tickers selected: {len(tickers)}")
+
+    for i, ticker in enumerate(tickers, start=1):
+        print(f"[{i}/{len(tickers)}] {ticker}")
+
+        result = download_ticker(ticker)
+
+        results = [r for r in results if r["ticker"] != ticker]
+        results.append(result)
+
+        pd.DataFrame(results).to_csv(manifest_path, index=False)
+
+        time.sleep(1)
