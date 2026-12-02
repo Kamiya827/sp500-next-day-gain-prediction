@@ -1,0 +1,1080 @@
+check,status,actual,expected
+Original rows,RECALCULATED,1100462,1100462
+Original tickers,RECALCULATED,571,571
+Positive labels,RECALCULATED,268831,268831
+Negative labels,RECALCULATED,831631,831631
+Positive rate,RECALCULATED,0.24428921671079964,0.24428921671079964
+Duplicate keys,RECALCULATED,0,0
+modeling_dataset_expanded.csv rows,RECALCULATED,858070,858070
+modeling_dataset_expanded.csv nonbinary labels,RECALCULATED,0,0
+train.csv rows,RECALCULATED,739980,739980
+train.csv nonbinary labels,RECALCULATED,0,0
+train_expanded.csv rows,RECALCULATED,739960,739960
+train_expanded.csv nonbinary labels,RECALCULATED,0,0
+validation.csv rows,RECALCULATED,117641,117641
+validation.csv nonbinary labels,RECALCULATED,0,0
+validation_expanded.csv rows,RECALCULATED,117641,117641
+validation_expanded.csv nonbinary labels,RECALCULATED,0,0
+Attrition Price quality filtering,VERIFIED,4545,4545
+Attrition Historical membership filtering,VERIFIED,292204,292204
+Attrition Complete observation filtering,VERIFIED,8473,8473
+Quality exclusion total,VERIFIED,4545,4545
+Final attrition rows,VERIFIED,1100462,1100462
+Retention,VERIFIED,0.7828658503618168,0.7828658503618168
+Raw cleaning and missing value counts,LIMITED,Original raw inputs and intermediate missing-value masks not independently reconstructed by this audit,
+2016 baseline count,RECALCULATED,89633,89633
+2016 baseline coverage,VERIFIED,70.5760539204107,70.5760539204107
+2016 recovered coverage,VERIFIED,72.2177603502307,72.2177603502307
+2017 baseline count,RECALCULATED,100621,100621
+2017 baseline coverage,VERIFIED,79.38916240610996,79.38916240610996
+2017 recovered coverage,VERIFIED,81.27879820741022,81.2787982074102
+2018 baseline count,RECALCULATED,102883,102883
+2018 baseline coverage,VERIFIED,81.17578368483758,81.17578368483758
+2018 recovered coverage,VERIFIED,83.2619278686455,83.2619278686455
+2019 baseline count,RECALCULATED,106876,106876
+2019 baseline coverage,VERIFIED,83.98239823982398,83.98239823982398
+2019 recovered coverage,VERIFIED,85.87144428728587,85.87144428728587
+2020 baseline count,RECALCULATED,111310,111310
+2020 baseline coverage,VERIFIED,87.11952225535545,87.11952225535545
+2020 recovered coverage,VERIFIED,88.64652061956531,88.64652061956531
+2021 baseline count,RECALCULATED,113367,113367
+2021 baseline coverage,VERIFIED,89.08297972654408,89.08297972654408
+2021 recovered coverage,VERIFIED,90.46911834040547,90.46911834040549
+2022 baseline count,RECALCULATED,115759,115759
+2022 baseline coverage,VERIFIED,91.554687314631,91.554687314631
+2022 recovered coverage,VERIFIED,92.40570402651123,92.40570402651124
+2023 baseline count,RECALCULATED,118117,118117
+2023 baseline coverage,VERIFIED,93.9300198807157,93.9300198807157
+2023 recovered coverage,VERIFIED,94.47554671968192,94.47554671968192
+2024 baseline count,RECALCULATED,120745,120745
+2024 baseline coverage,VERIFIED,95.2570666708742,95.2570666708742
+2024 recovered coverage,VERIFIED,95.50084019028534,95.50084019028534
+2025 baseline count,RECALCULATED,121151,121151
+2025 baseline coverage,VERIFIED,96.34121127298174,96.34121127298174
+2025 recovered coverage,VERIFIED,96.51218270882372,96.51218270882372
+Expected and recovered coverage counts,LIMITED,Saved coverage counts used; membership calendar and recovery not rebuilt,
+test_comparison.csv All Negative Benchmark accuracy,VERIFIED,0.7584912524390647,0.7584912524390647
+test_comparison.csv All Negative Benchmark precision,VERIFIED,0,0.0
+test_comparison.csv All Negative Benchmark recall,VERIFIED,0.0,0.0
+test_comparison.csv All Negative Benchmark specificity,VERIFIED,1.0,1.0
+test_comparison.csv All Negative Benchmark balanced_accuracy,VERIFIED,0.5,0.5
+test_comparison.csv All Negative Benchmark f1,VERIFIED,0.0,0.0
+test_comparison.csv All Positive Benchmark accuracy,VERIFIED,0.24150874756093527,0.2415087475609352
+test_comparison.csv All Positive Benchmark precision,VERIFIED,0.24150874756093527,0.2415087475609352
+test_comparison.csv All Positive Benchmark recall,VERIFIED,1.0,1.0
+test_comparison.csv All Positive Benchmark specificity,VERIFIED,0.0,0.0
+test_comparison.csv All Positive Benchmark balanced_accuracy,VERIFIED,0.5,0.5
+test_comparison.csv All Positive Benchmark f1,VERIFIED,0.3890568601073536,0.3890568601073536
+test_comparison.csv Logistic Regression Default accuracy,VERIFIED,0.7571104937659159,0.7571104937659159
+test_comparison.csv Logistic Regression Default precision,VERIFIED,0.409041394335512,0.409041394335512
+test_comparison.csv Logistic Regression Default recall,VERIFIED,0.012855186579938378,0.0128551865799383
+test_comparison.csv Logistic Regression Default specificity,VERIFIED,0.9940864200222372,0.9940864200222372
+test_comparison.csv Logistic Regression Default balanced_accuracy,VERIFIED,0.5034708033010878,0.5034708033010878
+test_comparison.csv Logistic Regression Default f1,VERIFIED,0.02492697822623473,0.0249269782262347
+test_comparison.csv Logistic Regression Optimized accuracy,VERIFIED,0.4117513311505771,0.4117513311505771
+test_comparison.csv Logistic Regression Optimized precision,VERIFIED,0.265159957217814,0.265159957217814
+test_comparison.csv Logistic Regression Optimized recall,VERIFIED,0.8105443341321465,0.8105443341321465
+test_comparison.csv Logistic Regression Optimized specificity,VERIFIED,0.28477294033007045,0.2847729403300704
+test_comparison.csv Logistic Regression Optimized balanced_accuracy,VERIFIED,0.5476586372311085,0.5476586372311085
+test_comparison.csv Logistic Regression Optimized f1,VERIFIED,0.39959662277056024,0.3995966227705602
+test_comparison.csv Decision Tree Default accuracy,VERIFIED,0.7568831233257267,0.7568831233257267
+test_comparison.csv Decision Tree Default precision,VERIFIED,0.381906496660595,0.381906496660595
+test_comparison.csv Decision Tree Default recall,VERIFIED,0.010766860664156112,0.0107668606641561
+test_comparison.csv Decision Tree Default specificity,VERIFIED,0.9944515903987442,0.9944515903987442
+test_comparison.csv Decision Tree Default balanced_accuracy,VERIFIED,0.5026092255314502,0.5026092255314502
+test_comparison.csv Decision Tree Default f1,VERIFIED,0.020943280003995538,0.0209432800039955
+test_comparison.csv Decision Tree Optimized accuracy,VERIFIED,0.24150874756093527,0.2415087475609352
+test_comparison.csv Decision Tree Optimized precision,VERIFIED,0.24150874756093527,0.2415087475609352
+test_comparison.csv Decision Tree Optimized recall,VERIFIED,1.0,1.0
+test_comparison.csv Decision Tree Optimized specificity,VERIFIED,0.0,0.0
+test_comparison.csv Decision Tree Optimized balanced_accuracy,VERIFIED,0.5,0.5
+test_comparison.csv Decision Tree Optimized f1,VERIFIED,0.3890568601073536,0.3890568601073536
+test_comparison.csv Random Forest Default accuracy,VERIFIED,0.7577471309984456,0.7577471309984456
+test_comparison.csv Random Forest Default precision,VERIFIED,0.40384615384615385,0.4038461538461538
+test_comparison.csv Random Forest Default recall,VERIFIED,0.006470386853817186,0.0064703868538171
+test_comparison.csv Random Forest Default specificity,VERIFIED,0.9969587302971505,0.9969587302971504
+test_comparison.csv Random Forest Default balanced_accuracy,VERIFIED,0.5017145585754839,0.5017145585754839
+test_comparison.csv Random Forest Default f1,VERIFIED,0.012736707325291462,0.0127367073252914
+test_comparison.csv Random Forest Optimized accuracy,VERIFIED,0.41221847405496576,0.4122184740549657
+test_comparison.csv Random Forest Optimized precision,VERIFIED,0.2659023834011537,0.2659023834011537
+test_comparison.csv Random Forest Optimized recall,VERIFIED,0.8142930503252311,0.8142930503252311
+test_comparison.csv Random Forest Optimized specificity,VERIFIED,0.28419520809261156,0.2841952080926115
+test_comparison.csv Random Forest Optimized balanced_accuracy,VERIFIED,0.5492441292089214,0.5492441292089214
+test_comparison.csv Random Forest Optimized f1,VERIFIED,0.4008949790160287,0.4008949790160287
+validation_comparison.csv All Negative Benchmark accuracy,VERIFIED,0.760304655689768,0.760304655689768
+validation_comparison.csv All Negative Benchmark precision,VERIFIED,0,0.0
+validation_comparison.csv All Negative Benchmark recall,VERIFIED,0.0,0.0
+validation_comparison.csv All Negative Benchmark specificity,VERIFIED,1.0,1.0
+validation_comparison.csv All Negative Benchmark balanced_accuracy,VERIFIED,0.5,0.5
+validation_comparison.csv All Negative Benchmark f1,VERIFIED,0.0,0.0
+validation_comparison.csv All Positive Benchmark accuracy,VERIFIED,0.23969534431023198,0.2396953443102319
+validation_comparison.csv All Positive Benchmark precision,VERIFIED,0.23969534431023198,0.2396953443102319
+validation_comparison.csv All Positive Benchmark recall,VERIFIED,1.0,1.0
+validation_comparison.csv All Positive Benchmark specificity,VERIFIED,0.0,0.0
+validation_comparison.csv All Positive Benchmark balanced_accuracy,VERIFIED,0.5,0.5
+validation_comparison.csv All Positive Benchmark f1,VERIFIED,0.3867004024986458,0.3867004024986457
+validation_comparison.csv Logistic Regression Default accuracy,VERIFIED,0.7595481167280115,0.7595481167280115
+validation_comparison.csv Logistic Regression Default precision,VERIFIED,0.3947990543735225,0.3947990543735225
+validation_comparison.csv Logistic Regression Default recall,VERIFIED,0.0059224058443861265,0.0059224058443861
+validation_comparison.csv Logistic Regression Default specificity,VERIFIED,0.9971378419775723,0.9971378419775724
+validation_comparison.csv Logistic Regression Default balanced_accuracy,VERIFIED,0.5015301239109792,0.5015301239109792
+validation_comparison.csv Logistic Regression Default f1,VERIFIED,0.01166975297858216,0.0116697529785821
+validation_comparison.csv Logistic Regression Optimized accuracy,VERIFIED,0.413699305514234,0.413699305514234
+validation_comparison.csv Logistic Regression Optimized precision,VERIFIED,0.2642054983056336,0.2642054983056336
+validation_comparison.csv Logistic Regression Optimized recall,VERIFIED,0.8101283778991418,0.8101283778991418
+validation_comparison.csv Logistic Regression Optimized specificity,VERIFIED,0.2887201905123934,0.2887201905123934
+validation_comparison.csv Logistic Regression Optimized balanced_accuracy,VERIFIED,0.5494242842057676,0.5494242842057676
+validation_comparison.csv Logistic Regression Optimized f1,VERIFIED,0.3984615518790173,0.3984615518790174
+validation_comparison.csv Decision Tree Default accuracy,VERIFIED,0.7598541324878231,0.7598541324878231
+validation_comparison.csv Decision Tree Default precision,VERIFIED,0.3852813852813853,0.3852813852813853
+validation_comparison.csv Decision Tree Default recall,VERIFIED,0.003156252216469253,0.0031562522164692
+validation_comparison.csv Decision Tree Default specificity,VERIFIED,0.9984123967219346,0.9984123967219346
+validation_comparison.csv Decision Tree Default balanced_accuracy,VERIFIED,0.500784324469202,0.500784324469202
+validation_comparison.csv Decision Tree Default f1,VERIFIED,0.006261212142530515,0.0062612121425305
+validation_comparison.csv Decision Tree Optimized accuracy,VERIFIED,0.23969534431023198,0.239695344310232
+validation_comparison.csv Decision Tree Optimized precision,VERIFIED,0.23969534431023198,0.239695344310232
+validation_comparison.csv Decision Tree Optimized recall,VERIFIED,1.0,1.0
+validation_comparison.csv Decision Tree Optimized specificity,VERIFIED,0.0,0.0
+validation_comparison.csv Decision Tree Optimized balanced_accuracy,VERIFIED,0.5,0.5
+validation_comparison.csv Decision Tree Optimized f1,VERIFIED,0.3867004024986458,0.3867004024986457
+validation_comparison.csv Random Forest Default accuracy,VERIFIED,0.7602536530631328,0.7602536530631328
+validation_comparison.csv Random Forest Default precision,VERIFIED,0.4727272727272727,0.4727272727272727
+validation_comparison.csv Random Forest Default recall,VERIFIED,0.001844102418611249,0.0018441024186112
+validation_comparison.csv Random Forest Default specificity,VERIFIED,0.9993515423230437,0.9993515423230436
+validation_comparison.csv Random Forest Default balanced_accuracy,VERIFIED,0.5005978223708275,0.5005978223708275
+validation_comparison.csv Random Forest Default f1,VERIFIED,0.0036738731100748904,0.0036738731100748
+validation_comparison.csv Random Forest Optimized accuracy,VERIFIED,0.41393731777186527,0.4139373177718652
+validation_comparison.csv Random Forest Optimized precision,VERIFIED,0.2658406794855586,0.2658406794855586
+validation_comparison.csv Random Forest Optimized recall,VERIFIED,0.8202709412015037,0.8202709412015037
+validation_comparison.csv Random Forest Optimized specificity,VERIFIED,0.2858356718804155,0.2858356718804155
+validation_comparison.csv Random Forest Optimized balanced_accuracy,VERIFIED,0.5530533065409595,0.5530533065409595
+validation_comparison.csv Random Forest Optimized f1,VERIFIED,0.40154507182847965,0.4015450718284797
+Test sample size,VERIFIED,241896,241896
+Random benchmark AP,VERIFIED,0.24150874756093527,0.2415087475609352
+Forest relative AP improvement percent,VERIFIED,25.4,25.4
+Phase 1 probability metrics,LIMITED,"Test and validation probability files not listed; AP, ROC AUC and Brier not independently recomputed",
+Expanded XGBoost average_precision,RECALCULATED,0.30916234441518475,0.3091623444151847
+Expanded XGBoost roc_auc,RECALCULATED,0.6064156247238899,0.6064156247238899
+Expanded XGBoost brier_score,RECALCULATED,0.17805634890778016,0.1780563443899154
+Expanded XGBoost log_loss,RECALCULATED,0.5390643354757061,0.539064347743988
+Ensemble Volatility + Without market average_precision,RECALCULATED,0.3106454582528758,0.3106454582528758
+Ensemble Volatility + Without market roc_auc,RECALCULATED,0.607159488091186,0.607159488091186
+Ensemble Volatility + Without market brier_score,RECALCULATED,0.1781645022186668,0.1781645119190216
+Ensemble Volatility + Without market log_loss,RECALCULATED,0.5394128732437508,0.5394128561019897
+Ensemble Without market average_precision,RECALCULATED,0.3105621277703705,0.3105621277703705
+Ensemble Without market roc_auc,RECALCULATED,0.6074715872228115,0.6074715872228115
+Ensemble Without market brier_score,RECALCULATED,0.17798227033537964,0.1779822707176208
+Ensemble Without market log_loss,RECALCULATED,0.5388665672262175,0.5388665795326233
+Ensemble Weighted ensemble average_precision,RECALCULATED,0.3103942960130871,0.3103942960130871
+Ensemble Weighted ensemble roc_auc,RECALCULATED,0.6072672364050276,0.6072672364050276
+Ensemble Weighted ensemble brier_score,RECALCULATED,0.17807829349244833,0.178078293800354
+Ensemble Weighted ensemble log_loss,RECALCULATED,0.539153390072961,0.5391533970832825
+Ensemble Equal weight ensemble average_precision,RECALCULATED,0.3102237254682506,0.3102237254682506
+Ensemble Equal weight ensemble roc_auc,RECALCULATED,0.6071061009265818,0.6071061009265818
+Ensemble Equal weight ensemble brier_score,RECALCULATED,0.1781161155475806,0.178116112947464
+Ensemble Equal weight ensemble log_loss,RECALCULATED,0.5392646285741339,0.5392646789550781
+Ensemble Full + Without market average_precision,RECALCULATED,0.30990496911953685,0.3099049691195368
+Ensemble Full + Without market roc_auc,RECALCULATED,0.6070146722575571,0.6070146722575571
+Ensemble Full + Without market brier_score,RECALCULATED,0.17801587214615483,0.1780158728361129
+Ensemble Full + Without market log_loss,RECALCULATED,0.5389565193497412,0.5389565229415894
+Ensemble Full + Volatility average_precision,RECALCULATED,0.309754643590582,0.309754643590582
+Ensemble Full + Volatility roc_auc,RECALCULATED,0.6066285867711673,0.6066285867711673
+Ensemble Full + Volatility brier_score,RECALCULATED,0.17820048118083173,0.1782004833221435
+Ensemble Full + Volatility log_loss,RECALCULATED,0.5395105535582182,0.5395105481147766
+Ensemble Volatility average_precision,RECALCULATED,0.30940803550142526,0.3094080355014252
+Ensemble Volatility roc_auc,RECALCULATED,0.6050203821222313,0.6050203821222313
+Ensemble Volatility brier_score,RECALCULATED,0.17843976300172343,0.1784397661685943
+Ensemble Volatility log_loss,RECALCULATED,0.5402075128273216,0.54020756483078
+Ensemble Full average_precision,RECALCULATED,0.30916234441518475,0.3091623444151847
+Ensemble Full roc_auc,RECALCULATED,0.6064156247238899,0.6064156247238899
+Ensemble Full brier_score,RECALCULATED,0.17805634890778016,0.1780563443899154
+Ensemble Full log_loss,RECALCULATED,0.5390643354757061,0.539064347743988
+Ablation Without market relative change,VERIFIED,0.452766444708419,0.4527664447083957
+Ablation Volatility only relative change,VERIFIED,0.07946992597214209,0.0794699259721488
+Ablation All 30 features relative change,VERIFIED,0.0,0.0
+Ablation Without momentum relative change,VERIFIED,-0.26798041213922374,-0.2679804121392227
+Ablation Without intraday relative change,VERIFIED,-0.27001541091392633,-0.2700154109139473
+Ablation Used 21 features relative change,VERIFIED,-0.29134509813151244,-0.2913450981315129
+Ablation Without volume relative change,VERIFIED,-0.294887528392751,-0.2948875283927517
+Ablation Original 6 features relative change,VERIFIED,-3.1005224347932625,-3.100522434793279
+Ablation Momentum only relative change,VERIFIED,-4.868159356131918,-4.868159356131931
+Ablation Without volatility relative change,VERIFIED,-6.6713082306737,-6.671308230673713
+Ablation individual model AP,LIMITED,Not all ablation predictions saved,
+Normalized gain average_range_20,VERIFIED,0.20000849025803444,0.2000084902580344
+Normalized gain volatility_10,VERIFIED,0.15830396218024723,0.1583039621802472
+Normalized gain downside_volatility_20,VERIFIED,0.15175135143995835,0.1517513514399583
+Normalized gain volatility_20,VERIFIED,0.1360006295679875,0.1360006295679875
+Normalized gain intraday_range,VERIFIED,0.06959745212676315,0.0695974521267631
+Normalized gain volatility_5,VERIFIED,0.045737815857981125,0.0457378158579811
+Normalized gain market_volatility_20,VERIFIED,0.03413171962780491,0.0341317196278049
+Normalized gain sma_deviation_10,VERIFIED,0.026070515896494367,0.0260705158964943
+Normalized gain sma_deviation_20,VERIFIED,0.02482580211474897,0.0248258021147489
+Normalized gain rsi_14,VERIFIED,0.020431403721436234,0.0204314037214362
+Normalized gain return_5d,VERIFIED,0.02036081088062682,0.0203608108806268
+Normalized gain relative_volume_20,VERIFIED,0.018615898499073327,0.0186158984990733
+Normalized gain market_return_1d,VERIFIED,0.01670940521849839,0.0167094052184983
+Normalized gain overnight_gap,VERIFIED,0.014688976827239882,0.0146889768272398
+Normalized gain return_10d,VERIFIED,0.01428705415359491,0.0142870541535949
+Normalized gain sma_deviation_5,VERIFIED,0.013976522857857186,0.0139765228578571
+Normalized gain relative_volume_5,VERIFIED,0.01339811591961659,0.0133981159196165
+Normalized gain close_location,VERIFIED,0.011792669974868534,0.0117926699748685
+Normalized gain momentum_acceleration,VERIFIED,0.004217372404407988,0.0042173724044079
+Normalized gain return_1d,VERIFIED,0.003872659494179145,0.0038726594941791
+Normalized gain volume_change_1d,VERIFIED,0.0012213709785809561,0.0012213709785809
+Normalized gain return_20d,VERIFIED,0.0,0.0
+Normalized gain intraday_return,VERIFIED,0.0,0.0
+Normalized gain volatility_ratio,VERIFIED,0.0,0.0
+Normalized gain gain_frequency_20,VERIFIED,0.0,0.0
+Normalized gain gain_frequency_5,VERIFIED,0.0,0.0
+Normalized gain relative_strength_1d,VERIFIED,0.0,0.0
+Normalized gain return_rank_1d,VERIFIED,0.0,0.0
+Normalized gain volatility_rank_20,VERIFIED,0.0,0.0
+Normalized gain volume_rank_20,VERIFIED,0.0,0.0
+Normalized gain sum,VERIFIED,0.9999999999999989,1
+outputs\gpu\expanded\optuna_trials.csv completed trials,VERIFIED,500,500
+outputs\gpu\expanded\optuna_trials.csv objective 0,VERIFIED,0.36113014920291037,0.3611301492029103
+outputs\gpu\expanded\optuna_trials.csv objective 1,VERIFIED,0.362245673438498,0.362245673438498
+outputs\gpu\expanded\optuna_trials.csv objective 2,VERIFIED,0.3544796188969319,0.3544796188969319
+outputs\gpu\expanded\optuna_trials.csv objective 3,VERIFIED,0.36049336250943415,0.3604933625094341
+outputs\gpu\expanded\optuna_trials.csv objective 4,VERIFIED,0.35813816048825897,0.3581381604882589
+outputs\gpu\expanded\optuna_trials.csv objective 5,VERIFIED,0.36536242017039533,0.3653624201703954
+outputs\gpu\expanded\optuna_trials.csv objective 6,VERIFIED,0.36357139373973446,0.3635713937397344
+outputs\gpu\expanded\optuna_trials.csv objective 7,VERIFIED,0.35670432763863485,0.3567043276386348
+outputs\gpu\expanded\optuna_trials.csv objective 8,VERIFIED,0.35582460487349254,0.3558246048734926
+outputs\gpu\expanded\optuna_trials.csv objective 9,VERIFIED,0.35728089011974645,0.3572808901197465
+outputs\gpu\expanded\optuna_trials.csv objective 10,VERIFIED,0.3633466718350273,0.3633466718350273
+outputs\gpu\expanded\optuna_trials.csv objective 11,VERIFIED,0.3633953907648984,0.3633953907648984
+outputs\gpu\expanded\optuna_trials.csv objective 12,VERIFIED,0.3622189078448261,0.3622189078448261
+outputs\gpu\expanded\optuna_trials.csv objective 13,VERIFIED,0.3557403289879297,0.3557403289879297
+outputs\gpu\expanded\optuna_trials.csv objective 14,VERIFIED,0.36357137453135363,0.3635713745313536
+outputs\gpu\expanded\optuna_trials.csv objective 15,VERIFIED,0.36450326213721834,0.3645032621372184
+outputs\gpu\expanded\optuna_trials.csv objective 16,VERIFIED,0.3619550023196176,0.3619550023196176
+outputs\gpu\expanded\optuna_trials.csv objective 17,VERIFIED,0.3627446017543247,0.3627446017543247
+outputs\gpu\expanded\optuna_trials.csv objective 18,VERIFIED,0.3594636116419332,0.3594636116419332
+outputs\gpu\expanded\optuna_trials.csv objective 19,VERIFIED,0.36159733632545726,0.3615973363254572
+outputs\gpu\expanded\optuna_trials.csv objective 20,VERIFIED,0.3638458366568573,0.3638458366568573
+outputs\gpu\expanded\optuna_trials.csv objective 21,VERIFIED,0.3647688297219331,0.3647688297219331
+outputs\gpu\expanded\optuna_trials.csv objective 22,VERIFIED,0.3642075201678086,0.3642075201678086
+outputs\gpu\expanded\optuna_trials.csv objective 23,VERIFIED,0.362766437998201,0.362766437998201
+outputs\gpu\expanded\optuna_trials.csv objective 24,VERIFIED,0.3619323421372537,0.3619323421372537
+outputs\gpu\expanded\optuna_trials.csv objective 25,VERIFIED,0.358759276827028,0.358759276827028
+outputs\gpu\expanded\optuna_trials.csv objective 26,VERIFIED,0.36268884360046466,0.3626888436004646
+outputs\gpu\expanded\optuna_trials.csv objective 27,VERIFIED,0.360429531457876,0.360429531457876
+outputs\gpu\expanded\optuna_trials.csv objective 28,VERIFIED,0.36348645101855404,0.363486451018554
+outputs\gpu\expanded\optuna_trials.csv objective 29,VERIFIED,0.36529039141539216,0.3652903914153921
+outputs\gpu\expanded\optuna_trials.csv objective 30,VERIFIED,0.3636319579955909,0.3636319579955909
+outputs\gpu\expanded\optuna_trials.csv objective 31,VERIFIED,0.36434509835405376,0.3643450983540537
+outputs\gpu\expanded\optuna_trials.csv objective 32,VERIFIED,0.3646285326995384,0.3646285326995384
+outputs\gpu\expanded\optuna_trials.csv objective 33,VERIFIED,0.3639264611230024,0.3639264611230025
+outputs\gpu\expanded\optuna_trials.csv objective 34,VERIFIED,0.36529602318229837,0.3652960231822983
+outputs\gpu\expanded\optuna_trials.csv objective 35,VERIFIED,0.3649967480037774,0.3649967480037774
+outputs\gpu\expanded\optuna_trials.csv objective 36,VERIFIED,0.3654972477628136,0.3654972477628136
+outputs\gpu\expanded\optuna_trials.csv objective 37,VERIFIED,0.364003537988318,0.364003537988318
+outputs\gpu\expanded\optuna_trials.csv objective 38,VERIFIED,0.3625034842558967,0.3625034842558967
+outputs\gpu\expanded\optuna_trials.csv objective 39,VERIFIED,0.3611164228551234,0.3611164228551234
+outputs\gpu\expanded\optuna_trials.csv objective 40,VERIFIED,0.3641363348674234,0.3641363348674235
+outputs\gpu\expanded\optuna_trials.csv objective 41,VERIFIED,0.3650959127114111,0.3650959127114112
+outputs\gpu\expanded\optuna_trials.csv objective 42,VERIFIED,0.36102207186965923,0.3610220718696592
+outputs\gpu\expanded\optuna_trials.csv objective 43,VERIFIED,0.36341856938039463,0.3634185693803946
+outputs\gpu\expanded\optuna_trials.csv objective 44,VERIFIED,0.36024770652094645,0.3602477065209465
+outputs\gpu\expanded\optuna_trials.csv objective 45,VERIFIED,0.36112943453336227,0.3611294345333624
+outputs\gpu\expanded\optuna_trials.csv objective 46,VERIFIED,0.36526133961204793,0.3652613396120479
+outputs\gpu\expanded\optuna_trials.csv objective 47,VERIFIED,0.36459561077466085,0.3645956107746608
+outputs\gpu\expanded\optuna_trials.csv objective 48,VERIFIED,0.36337544801911653,0.3633754480191166
+outputs\gpu\expanded\optuna_trials.csv objective 49,VERIFIED,0.3646245265017989,0.3646245265017989
+outputs\gpu\expanded\optuna_trials.csv objective 50,VERIFIED,0.3657144475563192,0.3657144475563192
+outputs\gpu\expanded\optuna_trials.csv objective 51,VERIFIED,0.3636154266388236,0.3636154266388236
+outputs\gpu\expanded\optuna_trials.csv objective 52,VERIFIED,0.3638628562073581,0.3638628562073581
+outputs\gpu\expanded\optuna_trials.csv objective 53,VERIFIED,0.3658441173054198,0.3658441173054199
+outputs\gpu\expanded\optuna_trials.csv objective 54,VERIFIED,0.3648058969111431,0.3648058969111432
+outputs\gpu\expanded\optuna_trials.csv objective 55,VERIFIED,0.3642294209952244,0.3642294209952244
+outputs\gpu\expanded\optuna_trials.csv objective 56,VERIFIED,0.36496977877943343,0.3649697787794335
+outputs\gpu\expanded\optuna_trials.csv objective 57,VERIFIED,0.36606950153041434,0.3660695015304143
+outputs\gpu\expanded\optuna_trials.csv objective 58,VERIFIED,0.3646198910079858,0.3646198910079858
+outputs\gpu\expanded\optuna_trials.csv objective 59,VERIFIED,0.366101093160852,0.366101093160852
+outputs\gpu\expanded\optuna_trials.csv objective 60,VERIFIED,0.3636181788260932,0.3636181788260932
+outputs\gpu\expanded\optuna_trials.csv objective 61,VERIFIED,0.36518900594692116,0.3651890059469211
+outputs\gpu\expanded\optuna_trials.csv objective 62,VERIFIED,0.3650678792849991,0.3650678792849992
+outputs\gpu\expanded\optuna_trials.csv objective 63,VERIFIED,0.3663673589830725,0.3663673589830725
+outputs\gpu\expanded\optuna_trials.csv objective 64,VERIFIED,0.36121139282161113,0.3612113928216111
+outputs\gpu\expanded\optuna_trials.csv objective 65,VERIFIED,0.3628872857796748,0.3628872857796748
+outputs\gpu\expanded\optuna_trials.csv objective 66,VERIFIED,0.36451940421155626,0.3645194042115562
+outputs\gpu\expanded\optuna_trials.csv objective 67,VERIFIED,0.36440683759770814,0.3644068375977081
+outputs\gpu\expanded\optuna_trials.csv objective 68,VERIFIED,0.36493465173077516,0.3649346517307752
+outputs\gpu\expanded\optuna_trials.csv objective 69,VERIFIED,0.36485077791981807,0.364850777919818
+outputs\gpu\expanded\optuna_trials.csv objective 70,VERIFIED,0.36436548968166727,0.3643654896816672
+outputs\gpu\expanded\optuna_trials.csv objective 71,VERIFIED,0.3661487488920803,0.3661487488920804
+outputs\gpu\expanded\optuna_trials.csv objective 72,VERIFIED,0.36506694583794325,0.3650669458379432
+outputs\gpu\expanded\optuna_trials.csv objective 73,VERIFIED,0.3672019241703706,0.3672019241703706
+outputs\gpu\expanded\optuna_trials.csv objective 74,VERIFIED,0.3650691935659807,0.3650691935659807
+outputs\gpu\expanded\optuna_trials.csv objective 75,VERIFIED,0.36342997270795535,0.3634299727079553
+outputs\gpu\expanded\optuna_trials.csv objective 76,VERIFIED,0.3672156500248092,0.3672156500248092
+outputs\gpu\expanded\optuna_trials.csv objective 77,VERIFIED,0.3671660396611543,0.3671660396611543
+outputs\gpu\expanded\optuna_trials.csv objective 78,VERIFIED,0.36461131953376397,0.3646113195337641
+outputs\gpu\expanded\optuna_trials.csv objective 79,VERIFIED,0.36505678031552985,0.3650567803155298
+outputs\gpu\expanded\optuna_trials.csv objective 80,VERIFIED,0.3675608192749495,0.3675608192749495
+outputs\gpu\expanded\optuna_trials.csv objective 81,VERIFIED,0.36591996483453787,0.3659199648345378
+outputs\gpu\expanded\optuna_trials.csv objective 82,VERIFIED,0.36482882908421516,0.3648288290842152
+outputs\gpu\expanded\optuna_trials.csv objective 83,VERIFIED,0.3653560699334939,0.3653560699334939
+outputs\gpu\expanded\optuna_trials.csv objective 84,VERIFIED,0.3679550412742681,0.3679550412742681
+outputs\gpu\expanded\optuna_trials.csv objective 85,VERIFIED,0.36552057823951767,0.3655205782395176
+outputs\gpu\expanded\optuna_trials.csv objective 86,VERIFIED,0.364868607159533,0.364868607159533
+outputs\gpu\expanded\optuna_trials.csv objective 87,VERIFIED,0.36651185491987226,0.3665118549198723
+outputs\gpu\expanded\optuna_trials.csv objective 88,VERIFIED,0.3662484094283771,0.3662484094283771
+outputs\gpu\expanded\optuna_trials.csv objective 89,VERIFIED,0.36871239056784916,0.3687123905678492
+outputs\gpu\expanded\optuna_trials.csv objective 90,VERIFIED,0.36470369694982807,0.364703696949828
+outputs\gpu\expanded\optuna_trials.csv objective 91,VERIFIED,0.36698905303069157,0.3669890530306915
+outputs\gpu\expanded\optuna_trials.csv objective 92,VERIFIED,0.36502242656602074,0.3650224265660207
+outputs\gpu\expanded\optuna_trials.csv objective 93,VERIFIED,0.36530483662170243,0.3653048366217025
+outputs\gpu\expanded\optuna_trials.csv objective 94,VERIFIED,0.36808571408125745,0.3680857140812574
+outputs\gpu\expanded\optuna_trials.csv objective 95,VERIFIED,0.3649783681241008,0.3649783681241008
+outputs\gpu\expanded\optuna_trials.csv objective 96,VERIFIED,0.3642675262644289,0.3642675262644289
+outputs\gpu\expanded\optuna_trials.csv objective 97,VERIFIED,0.3651685281317017,0.3651685281317017
+outputs\gpu\expanded\optuna_trials.csv objective 98,VERIFIED,0.36559892631766183,0.3655989263176618
+outputs\gpu\expanded\optuna_trials.csv objective 99,VERIFIED,0.3659477002621418,0.3659477002621418
+outputs\gpu\expanded\optuna_trials.csv objective 100,VERIFIED,0.36251431049569954,0.3625143104956996
+outputs\gpu\expanded\optuna_trials.csv objective 101,VERIFIED,0.3668471057084884,0.3668471057084884
+outputs\gpu\expanded\optuna_trials.csv objective 102,VERIFIED,0.367867805562,0.367867805562
+outputs\gpu\expanded\optuna_trials.csv objective 103,VERIFIED,0.36608406960319034,0.3660840696031904
+outputs\gpu\expanded\optuna_trials.csv objective 104,VERIFIED,0.36500751942791315,0.3650075194279132
+outputs\gpu\expanded\optuna_trials.csv objective 105,VERIFIED,0.3645336497682566,0.3645336497682566
+outputs\gpu\expanded\optuna_trials.csv objective 106,VERIFIED,0.3635715378796971,0.3635715378796971
+outputs\gpu\expanded\optuna_trials.csv objective 107,VERIFIED,0.3651320328700662,0.3651320328700662
+outputs\gpu\expanded\optuna_trials.csv objective 108,VERIFIED,0.36423439157746546,0.3642343915774654
+outputs\gpu\expanded\optuna_trials.csv objective 109,VERIFIED,0.36649051706175656,0.3664905170617566
+outputs\gpu\expanded\optuna_trials.csv objective 110,VERIFIED,0.3667101045998731,0.3667101045998731
+outputs\gpu\expanded\optuna_trials.csv objective 111,VERIFIED,0.3679074086296524,0.3679074086296524
+outputs\gpu\expanded\optuna_trials.csv objective 112,VERIFIED,0.36576998776598657,0.3657699877659865
+outputs\gpu\expanded\optuna_trials.csv objective 113,VERIFIED,0.3662799658457309,0.3662799658457309
+outputs\gpu\expanded\optuna_trials.csv objective 114,VERIFIED,0.3661748730215672,0.3661748730215672
+outputs\gpu\expanded\optuna_trials.csv objective 115,VERIFIED,0.36535321116023267,0.3653532111602326
+outputs\gpu\expanded\optuna_trials.csv objective 116,VERIFIED,0.36749608834610376,0.3674960883461038
+outputs\gpu\expanded\optuna_trials.csv objective 117,VERIFIED,0.3654466806334283,0.3654466806334284
+outputs\gpu\expanded\optuna_trials.csv objective 118,VERIFIED,0.36832445380592516,0.3683244538059251
+outputs\gpu\expanded\optuna_trials.csv objective 119,VERIFIED,0.36513363175980645,0.3651336317598065
+outputs\gpu\expanded\optuna_trials.csv objective 120,VERIFIED,0.36594576597015455,0.3659457659701545
+outputs\gpu\expanded\optuna_trials.csv objective 121,VERIFIED,0.3657839225368515,0.3657839225368515
+outputs\gpu\expanded\optuna_trials.csv objective 122,VERIFIED,0.36627801482764655,0.3662780148276465
+outputs\gpu\expanded\optuna_trials.csv objective 123,VERIFIED,0.3669522196812172,0.3669522196812173
+outputs\gpu\expanded\optuna_trials.csv objective 124,VERIFIED,0.3655049829466544,0.3655049829466544
+outputs\gpu\expanded\optuna_trials.csv objective 125,VERIFIED,0.3670602426059681,0.3670602426059681
+outputs\gpu\expanded\optuna_trials.csv objective 126,VERIFIED,0.3662400737424454,0.3662400737424454
+outputs\gpu\expanded\optuna_trials.csv objective 127,VERIFIED,0.3641915641575803,0.3641915641575803
+outputs\gpu\expanded\optuna_trials.csv objective 128,VERIFIED,0.3672767071021023,0.3672767071021023
+outputs\gpu\expanded\optuna_trials.csv objective 129,VERIFIED,0.36497328021771996,0.3649732802177199
+outputs\gpu\expanded\optuna_trials.csv objective 130,VERIFIED,0.36825527446577255,0.3682552744657726
+outputs\gpu\expanded\optuna_trials.csv objective 131,VERIFIED,0.3653951076370179,0.3653951076370179
+outputs\gpu\expanded\optuna_trials.csv objective 132,VERIFIED,0.3681203003485208,0.3681203003485209
+outputs\gpu\expanded\optuna_trials.csv objective 133,VERIFIED,0.36727826526373736,0.3672782652637374
+outputs\gpu\expanded\optuna_trials.csv objective 134,VERIFIED,0.36817958657811384,0.3681795865781139
+outputs\gpu\expanded\optuna_trials.csv objective 135,VERIFIED,0.36481505296918093,0.3648150529691809
+outputs\gpu\expanded\optuna_trials.csv objective 136,VERIFIED,0.3665742730749839,0.3665742730749841
+outputs\gpu\expanded\optuna_trials.csv objective 137,VERIFIED,0.366467800248061,0.3664678002480611
+outputs\gpu\expanded\optuna_trials.csv objective 138,VERIFIED,0.3664707665113725,0.3664707665113726
+outputs\gpu\expanded\optuna_trials.csv objective 139,VERIFIED,0.3673576697138035,0.3673576697138035
+outputs\gpu\expanded\optuna_trials.csv objective 140,VERIFIED,0.365839337261148,0.365839337261148
+outputs\gpu\expanded\optuna_trials.csv objective 141,VERIFIED,0.3676876139268485,0.3676876139268485
+outputs\gpu\expanded\optuna_trials.csv objective 142,VERIFIED,0.3668952464810436,0.3668952464810436
+outputs\gpu\expanded\optuna_trials.csv objective 143,VERIFIED,0.3661057642559468,0.3661057642559469
+outputs\gpu\expanded\optuna_trials.csv objective 144,VERIFIED,0.36522078178006007,0.3652207817800601
+outputs\gpu\expanded\optuna_trials.csv objective 145,VERIFIED,0.36757020761265863,0.3675702076126586
+outputs\gpu\expanded\optuna_trials.csv objective 146,VERIFIED,0.3661712829151864,0.3661712829151864
+outputs\gpu\expanded\optuna_trials.csv objective 147,VERIFIED,0.36755638782204697,0.3675563878220469
+outputs\gpu\expanded\optuna_trials.csv objective 148,VERIFIED,0.36713912767445506,0.3671391276744551
+outputs\gpu\expanded\optuna_trials.csv objective 149,VERIFIED,0.3669193200380489,0.3669193200380489
+outputs\gpu\expanded\optuna_trials.csv objective 150,VERIFIED,0.3679957273319438,0.3679957273319438
+outputs\gpu\expanded\optuna_trials.csv objective 151,VERIFIED,0.3672814207339818,0.3672814207339818
+outputs\gpu\expanded\optuna_trials.csv objective 152,VERIFIED,0.36726104203867244,0.3672610420386724
+outputs\gpu\expanded\optuna_trials.csv objective 153,VERIFIED,0.3680055824980253,0.3680055824980253
+outputs\gpu\expanded\optuna_trials.csv objective 154,VERIFIED,0.3682272151419119,0.368227215141912
+outputs\gpu\expanded\optuna_trials.csv objective 155,VERIFIED,0.3681027872571079,0.3681027872571079
+outputs\gpu\expanded\optuna_trials.csv objective 156,VERIFIED,0.36789590513980625,0.3678959051398063
+outputs\gpu\expanded\optuna_trials.csv objective 157,VERIFIED,0.36624466907448944,0.3662446690744894
+outputs\gpu\expanded\optuna_trials.csv objective 158,VERIFIED,0.3683394524280188,0.3683394524280188
+outputs\gpu\expanded\optuna_trials.csv objective 159,VERIFIED,0.366603530438123,0.366603530438123
+outputs\gpu\expanded\optuna_trials.csv objective 160,VERIFIED,0.36689561071888344,0.3668956107188834
+outputs\gpu\expanded\optuna_trials.csv objective 161,VERIFIED,0.3679872797511996,0.3679872797511996
+outputs\gpu\expanded\optuna_trials.csv objective 162,VERIFIED,0.36626104682181504,0.3662610468218151
+outputs\gpu\expanded\optuna_trials.csv objective 163,VERIFIED,0.367814238801978,0.367814238801978
+outputs\gpu\expanded\optuna_trials.csv objective 164,VERIFIED,0.36605599821165113,0.3660559982116511
+outputs\gpu\expanded\optuna_trials.csv objective 165,VERIFIED,0.366084070947186,0.366084070947186
+outputs\gpu\expanded\optuna_trials.csv objective 166,VERIFIED,0.366547369646202,0.366547369646202
+outputs\gpu\expanded\optuna_trials.csv objective 167,VERIFIED,0.3687405163744546,0.3687405163744546
+outputs\gpu\expanded\optuna_trials.csv objective 168,VERIFIED,0.3654984394941844,0.3654984394941844
+outputs\gpu\expanded\optuna_trials.csv objective 169,VERIFIED,0.36231188452126445,0.3623118845212644
+outputs\gpu\expanded\optuna_trials.csv objective 170,VERIFIED,0.36381690615665185,0.3638169061566518
+outputs\gpu\expanded\optuna_trials.csv objective 171,VERIFIED,0.3685931968882609,0.3685931968882609
+outputs\gpu\expanded\optuna_trials.csv objective 172,VERIFIED,0.3672789347304663,0.3672789347304663
+outputs\gpu\expanded\optuna_trials.csv objective 173,VERIFIED,0.3639469072983412,0.3639469072983413
+outputs\gpu\expanded\optuna_trials.csv objective 174,VERIFIED,0.3681049277191784,0.3681049277191784
+outputs\gpu\expanded\optuna_trials.csv objective 175,VERIFIED,0.3680118681368884,0.3680118681368884
+outputs\gpu\expanded\optuna_trials.csv objective 176,VERIFIED,0.3645704843353819,0.3645704843353819
+outputs\gpu\expanded\optuna_trials.csv objective 177,VERIFIED,0.36733588918030335,0.3673358891803033
+outputs\gpu\expanded\optuna_trials.csv objective 178,VERIFIED,0.3670856252821373,0.3670856252821373
+outputs\gpu\expanded\optuna_trials.csv objective 179,VERIFIED,0.3668555527189574,0.3668555527189575
+outputs\gpu\expanded\optuna_trials.csv objective 180,VERIFIED,0.3667841986880327,0.3667841986880327
+outputs\gpu\expanded\optuna_trials.csv objective 181,VERIFIED,0.3677855139612131,0.3677855139612131
+outputs\gpu\expanded\optuna_trials.csv objective 182,VERIFIED,0.3680897374535048,0.3680897374535048
+outputs\gpu\expanded\optuna_trials.csv objective 183,VERIFIED,0.3680774627914845,0.3680774627914846
+outputs\gpu\expanded\optuna_trials.csv objective 184,VERIFIED,0.3680088461117066,0.3680088461117066
+outputs\gpu\expanded\optuna_trials.csv objective 185,VERIFIED,0.3667942143393086,0.3667942143393086
+outputs\gpu\expanded\optuna_trials.csv objective 186,VERIFIED,0.36713431766735555,0.3671343176673555
+outputs\gpu\expanded\optuna_trials.csv objective 187,VERIFIED,0.3665663878294622,0.3665663878294622
+outputs\gpu\expanded\optuna_trials.csv objective 188,VERIFIED,0.3664894526365341,0.3664894526365341
+outputs\gpu\expanded\optuna_trials.csv objective 189,VERIFIED,0.3669184491002149,0.366918449100215
+outputs\gpu\expanded\optuna_trials.csv objective 190,VERIFIED,0.3676325765379563,0.3676325765379563
+outputs\gpu\expanded\optuna_trials.csv objective 191,VERIFIED,0.36694500811886105,0.3669450081188611
+outputs\gpu\expanded\optuna_trials.csv objective 192,VERIFIED,0.3683569193370915,0.3683569193370915
+outputs\gpu\expanded\optuna_trials.csv objective 193,VERIFIED,0.36375948053248774,0.3637594805324877
+outputs\gpu\expanded\optuna_trials.csv objective 194,VERIFIED,0.36718523336197567,0.3671852333619756
+outputs\gpu\expanded\optuna_trials.csv objective 195,VERIFIED,0.3666032067288418,0.3666032067288418
+outputs\gpu\expanded\optuna_trials.csv objective 196,VERIFIED,0.3678230360141021,0.3678230360141021
+outputs\gpu\expanded\optuna_trials.csv objective 197,VERIFIED,0.3680255044338523,0.3680255044338523
+outputs\gpu\expanded\optuna_trials.csv objective 198,VERIFIED,0.36733565999218265,0.3673356599921827
+outputs\gpu\expanded\optuna_trials.csv objective 199,VERIFIED,0.36762411451660154,0.3676241145166015
+outputs\gpu\expanded\optuna_trials.csv objective 200,VERIFIED,0.3668576681692621,0.3668576681692621
+outputs\gpu\expanded\optuna_trials.csv objective 201,VERIFIED,0.36655340332806396,0.3665534033280641
+outputs\gpu\expanded\optuna_trials.csv objective 202,VERIFIED,0.3671509249223803,0.3671509249223803
+outputs\gpu\expanded\optuna_trials.csv objective 203,VERIFIED,0.36763954868083343,0.3676395486808334
+outputs\gpu\expanded\optuna_trials.csv objective 204,VERIFIED,0.3640867048081749,0.3640867048081749
+outputs\gpu\expanded\optuna_trials.csv objective 205,VERIFIED,0.3663316030696679,0.3663316030696679
+outputs\gpu\expanded\optuna_trials.csv objective 206,VERIFIED,0.36698651275729044,0.3669865127572904
+outputs\gpu\expanded\optuna_trials.csv objective 207,VERIFIED,0.36790036653094993,0.3679003665309499
+outputs\gpu\expanded\optuna_trials.csv objective 208,VERIFIED,0.36738265332796827,0.3673826533279682
+outputs\gpu\expanded\optuna_trials.csv objective 209,VERIFIED,0.36770789428155526,0.3677078942815552
+outputs\gpu\expanded\optuna_trials.csv objective 210,VERIFIED,0.36594191497050854,0.3659419149705085
+outputs\gpu\expanded\optuna_trials.csv objective 211,VERIFIED,0.36747622853508793,0.3674762285350879
+outputs\gpu\expanded\optuna_trials.csv objective 212,VERIFIED,0.3683595849095094,0.3683595849095094
+outputs\gpu\expanded\optuna_trials.csv objective 213,VERIFIED,0.3661834751001109,0.3661834751001109
+outputs\gpu\expanded\optuna_trials.csv objective 214,VERIFIED,0.36882612928328085,0.3688261292832808
+outputs\gpu\expanded\optuna_trials.csv objective 215,VERIFIED,0.3632036578504485,0.3632036578504485
+outputs\gpu\expanded\optuna_trials.csv objective 216,VERIFIED,0.36879537650627253,0.3687953765062725
+outputs\gpu\expanded\optuna_trials.csv objective 217,VERIFIED,0.36753060956268646,0.3675306095626865
+outputs\gpu\expanded\optuna_trials.csv objective 218,VERIFIED,0.3670290527717321,0.3670290527717321
+outputs\gpu\expanded\optuna_trials.csv objective 219,VERIFIED,0.368147492129928,0.3681474921299281
+outputs\gpu\expanded\optuna_trials.csv objective 220,VERIFIED,0.36864813890959663,0.3686481389095966
+outputs\gpu\expanded\optuna_trials.csv objective 221,VERIFIED,0.3664754045755081,0.3664754045755081
+outputs\gpu\expanded\optuna_trials.csv objective 222,VERIFIED,0.367065088606833,0.367065088606833
+outputs\gpu\expanded\optuna_trials.csv objective 223,VERIFIED,0.36709246007023993,0.36709246007024
+outputs\gpu\expanded\optuna_trials.csv objective 224,VERIFIED,0.36700733950772335,0.3670073395077233
+outputs\gpu\expanded\optuna_trials.csv objective 225,VERIFIED,0.36774467264186556,0.3677446726418656
+outputs\gpu\expanded\optuna_trials.csv objective 226,VERIFIED,0.3677445160513115,0.3677445160513115
+outputs\gpu\expanded\optuna_trials.csv objective 227,VERIFIED,0.3681095392867458,0.3681095392867459
+outputs\gpu\expanded\optuna_trials.csv objective 228,VERIFIED,0.36829330309756597,0.3682933030975659
+outputs\gpu\expanded\optuna_trials.csv objective 229,VERIFIED,0.36638438577609067,0.3663843857760906
+outputs\gpu\expanded\optuna_trials.csv objective 230,VERIFIED,0.36790014888269296,0.367900148882693
+outputs\gpu\expanded\optuna_trials.csv objective 231,VERIFIED,0.36857061198058444,0.3685706119805844
+outputs\gpu\expanded\optuna_trials.csv objective 232,VERIFIED,0.36748780787369895,0.367487807873699
+outputs\gpu\expanded\optuna_trials.csv objective 233,VERIFIED,0.36748846313891786,0.367488463138918
+outputs\gpu\expanded\optuna_trials.csv objective 234,VERIFIED,0.36801789305076554,0.3680178930507655
+outputs\gpu\expanded\optuna_trials.csv objective 235,VERIFIED,0.3678160898065368,0.3678160898065368
+outputs\gpu\expanded\optuna_trials.csv objective 236,VERIFIED,0.3679779053406313,0.3679779053406313
+outputs\gpu\expanded\optuna_trials.csv objective 237,VERIFIED,0.3683535894044243,0.3683535894044245
+outputs\gpu\expanded\optuna_trials.csv objective 238,VERIFIED,0.36758016858739784,0.3675801685873979
+outputs\gpu\expanded\optuna_trials.csv objective 239,VERIFIED,0.3673076801833927,0.3673076801833927
+outputs\gpu\expanded\optuna_trials.csv objective 240,VERIFIED,0.36778321129026087,0.3677832112902608
+outputs\gpu\expanded\optuna_trials.csv objective 241,VERIFIED,0.3683087904292937,0.3683087904292937
+outputs\gpu\expanded\optuna_trials.csv objective 242,VERIFIED,0.36646661099166605,0.3664666109916661
+outputs\gpu\expanded\optuna_trials.csv objective 243,VERIFIED,0.367894075190725,0.367894075190725
+outputs\gpu\expanded\optuna_trials.csv objective 244,VERIFIED,0.36745207603734303,0.367452076037343
+outputs\gpu\expanded\optuna_trials.csv objective 245,VERIFIED,0.3687981573120221,0.3687981573120222
+outputs\gpu\expanded\optuna_trials.csv objective 246,VERIFIED,0.36822286406898547,0.3682228640689855
+outputs\gpu\expanded\optuna_trials.csv objective 247,VERIFIED,0.36797725907192347,0.3679772590719235
+outputs\gpu\expanded\optuna_trials.csv objective 248,VERIFIED,0.36775239139924204,0.367752391399242
+outputs\gpu\expanded\optuna_trials.csv objective 249,VERIFIED,0.36727674141302996,0.3672767414130299
+outputs\gpu\expanded\optuna_trials.csv objective 250,VERIFIED,0.36717396703399413,0.3671739670339941
+outputs\gpu\expanded\optuna_trials.csv objective 251,VERIFIED,0.36747891847310804,0.367478918473108
+outputs\gpu\expanded\optuna_trials.csv objective 252,VERIFIED,0.3675470966196861,0.3675470966196861
+outputs\gpu\expanded\optuna_trials.csv objective 253,VERIFIED,0.36651412057934657,0.3665141205793465
+outputs\gpu\expanded\optuna_trials.csv objective 254,VERIFIED,0.3677174645854184,0.3677174645854184
+outputs\gpu\expanded\optuna_trials.csv objective 255,VERIFIED,0.36761169491722034,0.3676116949172203
+outputs\gpu\expanded\optuna_trials.csv objective 256,VERIFIED,0.36701442353193076,0.3670144235319308
+outputs\gpu\expanded\optuna_trials.csv objective 257,VERIFIED,0.36861864354772905,0.368618643547729
+outputs\gpu\expanded\optuna_trials.csv objective 258,VERIFIED,0.36460526088676914,0.3646052608867691
+outputs\gpu\expanded\optuna_trials.csv objective 259,VERIFIED,0.3670176823601006,0.3670176823601006
+outputs\gpu\expanded\optuna_trials.csv objective 260,VERIFIED,0.36858348238980176,0.3685834823898018
+outputs\gpu\expanded\optuna_trials.csv objective 261,VERIFIED,0.36729925843602446,0.3672992584360244
+outputs\gpu\expanded\optuna_trials.csv objective 262,VERIFIED,0.36652657859346943,0.3665265785934694
+outputs\gpu\expanded\optuna_trials.csv objective 263,VERIFIED,0.36806404329635223,0.3680640432963522
+outputs\gpu\expanded\optuna_trials.csv objective 264,VERIFIED,0.3685517366977316,0.3685517366977317
+outputs\gpu\expanded\optuna_trials.csv objective 265,VERIFIED,0.3682153587392753,0.3682153587392753
+outputs\gpu\expanded\optuna_trials.csv objective 266,VERIFIED,0.3666743490801909,0.3666743490801909
+outputs\gpu\expanded\optuna_trials.csv objective 267,VERIFIED,0.36725133722715025,0.3672513372271502
+outputs\gpu\expanded\optuna_trials.csv objective 268,VERIFIED,0.3663625577270026,0.3663625577270026
+outputs\gpu\expanded\optuna_trials.csv objective 269,VERIFIED,0.36802911151482226,0.3680291115148222
+outputs\gpu\expanded\optuna_trials.csv objective 270,VERIFIED,0.3653319599022102,0.3653319599022102
+outputs\gpu\expanded\optuna_trials.csv objective 271,VERIFIED,0.3687964476010966,0.3687964476010966
+outputs\gpu\expanded\optuna_trials.csv objective 272,VERIFIED,0.3687696202034763,0.3687696202034763
+outputs\gpu\expanded\optuna_trials.csv objective 273,VERIFIED,0.3672465374358445,0.3672465374358445
+outputs\gpu\expanded\optuna_trials.csv objective 274,VERIFIED,0.367000667349239,0.367000667349239
+outputs\gpu\expanded\optuna_trials.csv objective 275,VERIFIED,0.3681188228599505,0.3681188228599505
+outputs\gpu\expanded\optuna_trials.csv objective 276,VERIFIED,0.36723951656910464,0.3672395165691047
+outputs\gpu\expanded\optuna_trials.csv objective 277,VERIFIED,0.3682495358733266,0.3682495358733266
+outputs\gpu\expanded\optuna_trials.csv objective 278,VERIFIED,0.36871922829290565,0.3687192282929056
+outputs\gpu\expanded\optuna_trials.csv objective 279,VERIFIED,0.3665442426850379,0.366544242685038
+outputs\gpu\expanded\optuna_trials.csv objective 280,VERIFIED,0.36802191846478954,0.3680219184647895
+outputs\gpu\expanded\optuna_trials.csv objective 281,VERIFIED,0.36775683284667454,0.3677568328466745
+outputs\gpu\expanded\optuna_trials.csv objective 282,VERIFIED,0.36788411573323093,0.3678841157332309
+outputs\gpu\expanded\optuna_trials.csv objective 283,VERIFIED,0.36852058245153135,0.3685205824515313
+outputs\gpu\expanded\optuna_trials.csv objective 284,VERIFIED,0.36797263118878476,0.3679726311887847
+outputs\gpu\expanded\optuna_trials.csv objective 285,VERIFIED,0.3682756746461305,0.3682756746461305
+outputs\gpu\expanded\optuna_trials.csv objective 286,VERIFIED,0.3677878746909977,0.3677878746909977
+outputs\gpu\expanded\optuna_trials.csv objective 287,VERIFIED,0.36753906465866315,0.3675390646586631
+outputs\gpu\expanded\optuna_trials.csv objective 288,VERIFIED,0.3675866595269117,0.3675866595269118
+outputs\gpu\expanded\optuna_trials.csv objective 289,VERIFIED,0.36795023742049054,0.3679502374204905
+outputs\gpu\expanded\optuna_trials.csv objective 290,VERIFIED,0.36861114862291594,0.3686111486229159
+outputs\gpu\expanded\optuna_trials.csv objective 291,VERIFIED,0.36713365951510385,0.3671336595151039
+outputs\gpu\expanded\optuna_trials.csv objective 292,VERIFIED,0.36869777875430326,0.3686977787543032
+outputs\gpu\expanded\optuna_trials.csv objective 293,VERIFIED,0.3685339375299448,0.3685339375299448
+outputs\gpu\expanded\optuna_trials.csv objective 294,VERIFIED,0.36834666668578536,0.3683466666857853
+outputs\gpu\expanded\optuna_trials.csv objective 295,VERIFIED,0.3681982364886318,0.3681982364886318
+outputs\gpu\expanded\optuna_trials.csv objective 296,VERIFIED,0.36786216021046064,0.3678621602104607
+outputs\gpu\expanded\optuna_trials.csv objective 297,VERIFIED,0.367129293536574,0.367129293536574
+outputs\gpu\expanded\optuna_trials.csv objective 298,VERIFIED,0.36917497094224966,0.3691749709422497
+outputs\gpu\expanded\optuna_trials.csv objective 299,VERIFIED,0.36617466482964706,0.366174664829647
+outputs\gpu\expanded\optuna_trials.csv objective 300,VERIFIED,0.3684605938507077,0.3684605938507077
+outputs\gpu\expanded\optuna_trials.csv objective 301,VERIFIED,0.3688464820687773,0.3688464820687773
+outputs\gpu\expanded\optuna_trials.csv objective 302,VERIFIED,0.368464346903918,0.3684643469039181
+outputs\gpu\expanded\optuna_trials.csv objective 303,VERIFIED,0.3677173271830023,0.3677173271830023
+outputs\gpu\expanded\optuna_trials.csv objective 304,VERIFIED,0.36850320242380813,0.3685032024238081
+outputs\gpu\expanded\optuna_trials.csv objective 305,VERIFIED,0.3674507319896188,0.3674507319896188
+outputs\gpu\expanded\optuna_trials.csv objective 306,VERIFIED,0.36893599425730916,0.3689359942573092
+outputs\gpu\expanded\optuna_trials.csv objective 307,VERIFIED,0.36849021825526246,0.3684902182552624
+outputs\gpu\expanded\optuna_trials.csv objective 308,VERIFIED,0.3678883017907091,0.3678883017907091
+outputs\gpu\expanded\optuna_trials.csv objective 309,VERIFIED,0.36846727993438516,0.3684672799343853
+outputs\gpu\expanded\optuna_trials.csv objective 310,VERIFIED,0.36702982231269154,0.3670298223126916
+outputs\gpu\expanded\optuna_trials.csv objective 311,VERIFIED,0.36851022137059797,0.368510221370598
+outputs\gpu\expanded\optuna_trials.csv objective 312,VERIFIED,0.3670207124905138,0.3670207124905138
+outputs\gpu\expanded\optuna_trials.csv objective 313,VERIFIED,0.3686104379849852,0.3686104379849853
+outputs\gpu\expanded\optuna_trials.csv objective 314,VERIFIED,0.3682575896432197,0.3682575896432197
+outputs\gpu\expanded\optuna_trials.csv objective 315,VERIFIED,0.3642943707046686,0.3642943707046686
+outputs\gpu\expanded\optuna_trials.csv objective 316,VERIFIED,0.36826097614558134,0.3682609761455813
+outputs\gpu\expanded\optuna_trials.csv objective 317,VERIFIED,0.3674681097073378,0.3674681097073378
+outputs\gpu\expanded\optuna_trials.csv objective 318,VERIFIED,0.36821827950595304,0.368218279505953
+outputs\gpu\expanded\optuna_trials.csv objective 319,VERIFIED,0.36819383950019113,0.3681938395001911
+outputs\gpu\expanded\optuna_trials.csv objective 320,VERIFIED,0.3671683125007659,0.3671683125007659
+outputs\gpu\expanded\optuna_trials.csv objective 321,VERIFIED,0.36831584822041563,0.3683158482204156
+outputs\gpu\expanded\optuna_trials.csv objective 322,VERIFIED,0.3672203574715715,0.3672203574715715
+outputs\gpu\expanded\optuna_trials.csv objective 323,VERIFIED,0.36574556457088286,0.3657455645708829
+outputs\gpu\expanded\optuna_trials.csv objective 324,VERIFIED,0.36783795102370714,0.3678379510237071
+outputs\gpu\expanded\optuna_trials.csv objective 325,VERIFIED,0.36727814146721965,0.3672781414672196
+outputs\gpu\expanded\optuna_trials.csv objective 326,VERIFIED,0.36794310109756784,0.3679431010975678
+outputs\gpu\expanded\optuna_trials.csv objective 327,VERIFIED,0.36799037737071966,0.3679903773707196
+outputs\gpu\expanded\optuna_trials.csv objective 328,VERIFIED,0.36674021059585216,0.3667402105958521
+outputs\gpu\expanded\optuna_trials.csv objective 329,VERIFIED,0.36851479122995984,0.3685147912299598
+outputs\gpu\expanded\optuna_trials.csv objective 330,VERIFIED,0.3641947516923998,0.3641947516923998
+outputs\gpu\expanded\optuna_trials.csv objective 331,VERIFIED,0.3672502920826271,0.3672502920826271
+outputs\gpu\expanded\optuna_trials.csv objective 332,VERIFIED,0.36531552196471684,0.3653155219647169
+outputs\gpu\expanded\optuna_trials.csv objective 333,VERIFIED,0.3655147241052708,0.3655147241052708
+outputs\gpu\expanded\optuna_trials.csv objective 334,VERIFIED,0.36789173028379896,0.3678917302837989
+outputs\gpu\expanded\optuna_trials.csv objective 335,VERIFIED,0.366798974914786,0.366798974914786
+outputs\gpu\expanded\optuna_trials.csv objective 336,VERIFIED,0.36618236379726904,0.366182363797269
+outputs\gpu\expanded\optuna_trials.csv objective 337,VERIFIED,0.3683638473952003,0.3683638473952003
+outputs\gpu\expanded\optuna_trials.csv objective 338,VERIFIED,0.3688694716310586,0.3688694716310586
+outputs\gpu\expanded\optuna_trials.csv objective 339,VERIFIED,0.36693150976010275,0.3669315097601028
+outputs\gpu\expanded\optuna_trials.csv objective 340,VERIFIED,0.36437604455798644,0.3643760445579865
+outputs\gpu\expanded\optuna_trials.csv objective 341,VERIFIED,0.36760817618045855,0.3676081761804585
+outputs\gpu\expanded\optuna_trials.csv objective 342,VERIFIED,0.3663102465715736,0.3663102465715737
+outputs\gpu\expanded\optuna_trials.csv objective 343,VERIFIED,0.36594145523818766,0.3659414552381876
+outputs\gpu\expanded\optuna_trials.csv objective 344,VERIFIED,0.36683531955659027,0.3668353195565902
+outputs\gpu\expanded\optuna_trials.csv objective 345,VERIFIED,0.3663204449819559,0.3663204449819559
+outputs\gpu\expanded\optuna_trials.csv objective 346,VERIFIED,0.36701141768360196,0.3670114176836019
+outputs\gpu\expanded\optuna_trials.csv objective 347,VERIFIED,0.3685830511035116,0.3685830511035116
+outputs\gpu\expanded\optuna_trials.csv objective 348,VERIFIED,0.36739068253328994,0.3673906825332899
+outputs\gpu\expanded\optuna_trials.csv objective 349,VERIFIED,0.3675201502070926,0.3675201502070926
+outputs\gpu\expanded\optuna_trials.csv objective 350,VERIFIED,0.3670637418238751,0.3670637418238751
+outputs\gpu\expanded\optuna_trials.csv objective 351,VERIFIED,0.36826550010408443,0.3682655001040845
+outputs\gpu\expanded\optuna_trials.csv objective 352,VERIFIED,0.3682565643849302,0.3682565643849302
+outputs\gpu\expanded\optuna_trials.csv objective 353,VERIFIED,0.3671293273294706,0.3671293273294706
+outputs\gpu\expanded\optuna_trials.csv objective 354,VERIFIED,0.3674464659283851,0.3674464659283851
+outputs\gpu\expanded\optuna_trials.csv objective 355,VERIFIED,0.36807676219753543,0.3680767621975354
+outputs\gpu\expanded\optuna_trials.csv objective 356,VERIFIED,0.3688156516693857,0.3688156516693857
+outputs\gpu\expanded\optuna_trials.csv objective 357,VERIFIED,0.3644918055120061,0.3644918055120061
+outputs\gpu\expanded\optuna_trials.csv objective 358,VERIFIED,0.36784094895510183,0.3678409489551019
+outputs\gpu\expanded\optuna_trials.csv objective 359,VERIFIED,0.365767945573344,0.365767945573344
+outputs\gpu\expanded\optuna_trials.csv objective 360,VERIFIED,0.36907766305858253,0.3690776630585825
+outputs\gpu\expanded\optuna_trials.csv objective 361,VERIFIED,0.3661309369369419,0.3661309369369419
+outputs\gpu\expanded\optuna_trials.csv objective 362,VERIFIED,0.3680722969457613,0.3680722969457613
+outputs\gpu\expanded\optuna_trials.csv objective 363,VERIFIED,0.36737805698582715,0.3673780569858271
+outputs\gpu\expanded\optuna_trials.csv objective 364,VERIFIED,0.36843967163721086,0.3684396716372108
+outputs\gpu\expanded\optuna_trials.csv objective 365,VERIFIED,0.3662452792793835,0.3662452792793835
+outputs\gpu\expanded\optuna_trials.csv objective 366,VERIFIED,0.36903558801124275,0.3690355880112427
+outputs\gpu\expanded\optuna_trials.csv objective 367,VERIFIED,0.3689889859813951,0.3689889859813952
+outputs\gpu\expanded\optuna_trials.csv objective 368,VERIFIED,0.3689085740846049,0.368908574084605
+outputs\gpu\expanded\optuna_trials.csv objective 369,VERIFIED,0.3666682129095283,0.3666682129095283
+outputs\gpu\expanded\optuna_trials.csv objective 370,VERIFIED,0.3673815301149513,0.3673815301149514
+outputs\gpu\expanded\optuna_trials.csv objective 371,VERIFIED,0.3655732602970107,0.3655732602970107
+outputs\gpu\expanded\optuna_trials.csv objective 372,VERIFIED,0.3677237852948249,0.3677237852948249
+outputs\gpu\expanded\optuna_trials.csv objective 373,VERIFIED,0.3683350476389717,0.3683350476389717
+outputs\gpu\expanded\optuna_trials.csv objective 374,VERIFIED,0.367575577487636,0.3675755774876361
+outputs\gpu\expanded\optuna_trials.csv objective 375,VERIFIED,0.36846484951337094,0.3684648495133709
+outputs\gpu\expanded\optuna_trials.csv objective 376,VERIFIED,0.36779473288938086,0.3677947328893809
+outputs\gpu\expanded\optuna_trials.csv objective 377,VERIFIED,0.3674579375140477,0.3674579375140477
+outputs\gpu\expanded\optuna_trials.csv objective 378,VERIFIED,0.3670377863593293,0.3670377863593294
+outputs\gpu\expanded\optuna_trials.csv objective 379,VERIFIED,0.36663270590677866,0.3666327059067786
+outputs\gpu\expanded\optuna_trials.csv objective 380,VERIFIED,0.36846888904792047,0.3684688890479204
+outputs\gpu\expanded\optuna_trials.csv objective 381,VERIFIED,0.3679000885601061,0.3679000885601062
+outputs\gpu\expanded\optuna_trials.csv objective 382,VERIFIED,0.36733799374923115,0.3673379937492312
+outputs\gpu\expanded\optuna_trials.csv objective 383,VERIFIED,0.3671466582800346,0.3671466582800346
+outputs\gpu\expanded\optuna_trials.csv objective 384,VERIFIED,0.36897038852691244,0.3689703885269125
+outputs\gpu\expanded\optuna_trials.csv objective 385,VERIFIED,0.36829266872759153,0.3682926687275915
+outputs\gpu\expanded\optuna_trials.csv objective 386,VERIFIED,0.36896898392757166,0.3689689839275716
+outputs\gpu\expanded\optuna_trials.csv objective 387,VERIFIED,0.36876932388314887,0.3687693238831489
+outputs\gpu\expanded\optuna_trials.csv objective 388,VERIFIED,0.3674650128125411,0.3674650128125412
+outputs\gpu\expanded\optuna_trials.csv objective 389,VERIFIED,0.36878276318080355,0.3687827631808035
+outputs\gpu\expanded\optuna_trials.csv objective 390,VERIFIED,0.36556367178521015,0.3655636717852101
+outputs\gpu\expanded\optuna_trials.csv objective 391,VERIFIED,0.36655705156723334,0.3665570515672334
+outputs\gpu\expanded\optuna_trials.csv objective 392,VERIFIED,0.36699906334871857,0.3669990633487186
+outputs\gpu\expanded\optuna_trials.csv objective 393,VERIFIED,0.36792247746689793,0.367922477466898
+outputs\gpu\expanded\optuna_trials.csv objective 394,VERIFIED,0.3687807104373146,0.3687807104373146
+outputs\gpu\expanded\optuna_trials.csv objective 395,VERIFIED,0.36841661774310164,0.3684166177431017
+outputs\gpu\expanded\optuna_trials.csv objective 396,VERIFIED,0.36728049183536976,0.3672804918353697
+outputs\gpu\expanded\optuna_trials.csv objective 397,VERIFIED,0.3681563281051911,0.3681563281051911
+outputs\gpu\expanded\optuna_trials.csv objective 398,VERIFIED,0.3681401542878586,0.3681401542878586
+outputs\gpu\expanded\optuna_trials.csv objective 399,VERIFIED,0.3678961014591482,0.3678961014591482
+outputs\gpu\expanded\optuna_trials.csv objective 400,VERIFIED,0.36760603087509347,0.3676060308750934
+outputs\gpu\expanded\optuna_trials.csv objective 401,VERIFIED,0.367383524535111,0.367383524535111
+outputs\gpu\expanded\optuna_trials.csv objective 402,VERIFIED,0.36878666884974204,0.3687866688497421
+outputs\gpu\expanded\optuna_trials.csv objective 403,VERIFIED,0.36825524598424514,0.3682552459842451
+outputs\gpu\expanded\optuna_trials.csv objective 404,VERIFIED,0.3661795877713005,0.3661795877713005
+outputs\gpu\expanded\optuna_trials.csv objective 405,VERIFIED,0.3688448069329329,0.368844806932933
+outputs\gpu\expanded\optuna_trials.csv objective 406,VERIFIED,0.368586152155807,0.368586152155807
+outputs\gpu\expanded\optuna_trials.csv objective 407,VERIFIED,0.3660287286516056,0.3660287286516056
+outputs\gpu\expanded\optuna_trials.csv objective 408,VERIFIED,0.3665005418145792,0.3665005418145792
+outputs\gpu\expanded\optuna_trials.csv objective 409,VERIFIED,0.36878406369845895,0.3687840636984589
+outputs\gpu\expanded\optuna_trials.csv objective 410,VERIFIED,0.36768260514764667,0.3676826051476466
+outputs\gpu\expanded\optuna_trials.csv objective 411,VERIFIED,0.3680425937059371,0.3680425937059372
+outputs\gpu\expanded\optuna_trials.csv objective 412,VERIFIED,0.3684805205037316,0.3684805205037316
+outputs\gpu\expanded\optuna_trials.csv objective 413,VERIFIED,0.36720884510508994,0.3672088451050899
+outputs\gpu\expanded\optuna_trials.csv objective 414,VERIFIED,0.36812349204714084,0.3681234920471408
+outputs\gpu\expanded\optuna_trials.csv objective 415,VERIFIED,0.3675677768542835,0.3675677768542835
+outputs\gpu\expanded\optuna_trials.csv objective 416,VERIFIED,0.36668368974425664,0.3666836897442566
+outputs\gpu\expanded\optuna_trials.csv objective 417,VERIFIED,0.3669934483360533,0.3669934483360533
+outputs\gpu\expanded\optuna_trials.csv objective 418,VERIFIED,0.3692173219622692,0.3692173219622692
+outputs\gpu\expanded\optuna_trials.csv objective 419,VERIFIED,0.3678287390825951,0.3678287390825951
+outputs\gpu\expanded\optuna_trials.csv objective 420,VERIFIED,0.3666201596161886,0.3666201596161886
+outputs\gpu\expanded\optuna_trials.csv objective 421,VERIFIED,0.36927378147934936,0.3692737814793494
+outputs\gpu\expanded\optuna_trials.csv objective 422,VERIFIED,0.3668189387511598,0.3668189387511598
+outputs\gpu\expanded\optuna_trials.csv objective 423,VERIFIED,0.36886750842938704,0.368867508429387
+outputs\gpu\expanded\optuna_trials.csv objective 424,VERIFIED,0.36819349578736715,0.3681934957873672
+outputs\gpu\expanded\optuna_trials.csv objective 425,VERIFIED,0.36806677623445244,0.3680667762344525
+outputs\gpu\expanded\optuna_trials.csv objective 426,VERIFIED,0.36789604950161287,0.3678960495016128
+outputs\gpu\expanded\optuna_trials.csv objective 427,VERIFIED,0.3661848369240685,0.3661848369240685
+outputs\gpu\expanded\optuna_trials.csv objective 428,VERIFIED,0.3668514851949078,0.3668514851949078
+outputs\gpu\expanded\optuna_trials.csv objective 429,VERIFIED,0.367329097930645,0.3673290979306451
+outputs\gpu\expanded\optuna_trials.csv objective 430,VERIFIED,0.3676827317015547,0.3676827317015547
+outputs\gpu\expanded\optuna_trials.csv objective 431,VERIFIED,0.36812980726452266,0.3681298072645226
+outputs\gpu\expanded\optuna_trials.csv objective 432,VERIFIED,0.3685500600162315,0.3685500600162315
+outputs\gpu\expanded\optuna_trials.csv objective 433,VERIFIED,0.3685772762205415,0.3685772762205415
+outputs\gpu\expanded\optuna_trials.csv objective 434,VERIFIED,0.3687168922668213,0.3687168922668213
+outputs\gpu\expanded\optuna_trials.csv objective 435,VERIFIED,0.3687957718781469,0.3687957718781469
+outputs\gpu\expanded\optuna_trials.csv objective 436,VERIFIED,0.36616653522641346,0.3661665352264134
+outputs\gpu\expanded\optuna_trials.csv objective 437,VERIFIED,0.3681058870820535,0.3681058870820535
+outputs\gpu\expanded\optuna_trials.csv objective 438,VERIFIED,0.3679964049020663,0.3679964049020663
+outputs\gpu\expanded\optuna_trials.csv objective 439,VERIFIED,0.3686997453079271,0.3686997453079271
+outputs\gpu\expanded\optuna_trials.csv objective 440,VERIFIED,0.3679611199510003,0.3679611199510003
+outputs\gpu\expanded\optuna_trials.csv objective 441,VERIFIED,0.3680951118804559,0.368095111880456
+outputs\gpu\expanded\optuna_trials.csv objective 442,VERIFIED,0.3683851076427455,0.3683851076427455
+outputs\gpu\expanded\optuna_trials.csv objective 443,VERIFIED,0.3677746761837393,0.3677746761837394
+outputs\gpu\expanded\optuna_trials.csv objective 444,VERIFIED,0.36854107158257676,0.3685410715825768
+outputs\gpu\expanded\optuna_trials.csv objective 445,VERIFIED,0.36854368814424904,0.368543688144249
+outputs\gpu\expanded\optuna_trials.csv objective 446,VERIFIED,0.36614602220663994,0.36614602220664
+outputs\gpu\expanded\optuna_trials.csv objective 447,VERIFIED,0.3677354050155495,0.3677354050155495
+outputs\gpu\expanded\optuna_trials.csv objective 448,VERIFIED,0.3683128417022927,0.3683128417022927
+outputs\gpu\expanded\optuna_trials.csv objective 449,VERIFIED,0.3684257891646079,0.3684257891646079
+outputs\gpu\expanded\optuna_trials.csv objective 450,VERIFIED,0.3685679901081454,0.3685679901081454
+outputs\gpu\expanded\optuna_trials.csv objective 451,VERIFIED,0.36632304605855165,0.3663230460585516
+outputs\gpu\expanded\optuna_trials.csv objective 452,VERIFIED,0.3647776511586029,0.3647776511586029
+outputs\gpu\expanded\optuna_trials.csv objective 453,VERIFIED,0.36860699265839547,0.3686069926583955
+outputs\gpu\expanded\optuna_trials.csv objective 454,VERIFIED,0.3676063666704073,0.3676063666704073
+outputs\gpu\expanded\optuna_trials.csv objective 455,VERIFIED,0.36738522890349934,0.3673852289034993
+outputs\gpu\expanded\optuna_trials.csv objective 456,VERIFIED,0.36755086785847785,0.3675508678584778
+outputs\gpu\expanded\optuna_trials.csv objective 457,VERIFIED,0.3681620774163697,0.3681620774163698
+outputs\gpu\expanded\optuna_trials.csv objective 458,VERIFIED,0.3668828036614686,0.3668828036614686
+outputs\gpu\expanded\optuna_trials.csv objective 459,VERIFIED,0.36842053010702114,0.3684205301070211
+outputs\gpu\expanded\optuna_trials.csv objective 460,VERIFIED,0.36824036902375407,0.3682403690237541
+outputs\gpu\expanded\optuna_trials.csv objective 461,VERIFIED,0.3683885578377981,0.3683885578377981
+outputs\gpu\expanded\optuna_trials.csv objective 462,VERIFIED,0.365188147254438,0.365188147254438
+outputs\gpu\expanded\optuna_trials.csv objective 463,VERIFIED,0.36926287373382066,0.3692628737338206
+outputs\gpu\expanded\optuna_trials.csv objective 464,VERIFIED,0.3695282777095788,0.3695282777095788
+outputs\gpu\expanded\optuna_trials.csv objective 465,VERIFIED,0.36783301657741724,0.3678330165774173
+outputs\gpu\expanded\optuna_trials.csv objective 466,VERIFIED,0.36792001724169365,0.3679200172416936
+outputs\gpu\expanded\optuna_trials.csv objective 467,VERIFIED,0.3666802965740131,0.3666802965740132
+outputs\gpu\expanded\optuna_trials.csv objective 468,VERIFIED,0.3688942983210209,0.3688942983210209
+outputs\gpu\expanded\optuna_trials.csv objective 469,VERIFIED,0.3685886589818356,0.3685886589818356
+outputs\gpu\expanded\optuna_trials.csv objective 470,VERIFIED,0.36811579627085517,0.3681157962708551
+outputs\gpu\expanded\optuna_trials.csv objective 471,VERIFIED,0.3679363576332577,0.3679363576332577
+outputs\gpu\expanded\optuna_trials.csv objective 472,VERIFIED,0.3690348447349255,0.3690348447349255
+outputs\gpu\expanded\optuna_trials.csv objective 473,VERIFIED,0.3692292774554902,0.3692292774554903
+outputs\gpu\expanded\optuna_trials.csv objective 474,VERIFIED,0.3682786416649561,0.3682786416649561
+outputs\gpu\expanded\optuna_trials.csv objective 475,VERIFIED,0.3669716406830916,0.3669716406830917
+outputs\gpu\expanded\optuna_trials.csv objective 476,VERIFIED,0.36714623724348644,0.3671462372434864
+outputs\gpu\expanded\optuna_trials.csv objective 477,VERIFIED,0.3672431967663883,0.3672431967663883
+outputs\gpu\expanded\optuna_trials.csv objective 478,VERIFIED,0.36626884622240063,0.3662688462224006
+outputs\gpu\expanded\optuna_trials.csv objective 479,VERIFIED,0.36751779590528394,0.3675177959052839
+outputs\gpu\expanded\optuna_trials.csv objective 480,VERIFIED,0.3687030578268558,0.3687030578268558
+outputs\gpu\expanded\optuna_trials.csv objective 481,VERIFIED,0.3669755770654671,0.3669755770654671
+outputs\gpu\expanded\optuna_trials.csv objective 482,VERIFIED,0.3678384553156158,0.3678384553156158
+outputs\gpu\expanded\optuna_trials.csv objective 483,VERIFIED,0.3690802989464534,0.3690802989464534
+outputs\gpu\expanded\optuna_trials.csv objective 484,VERIFIED,0.36843309588428236,0.3684330958842823
+outputs\gpu\expanded\optuna_trials.csv objective 485,VERIFIED,0.3686452563909013,0.3686452563909013
+outputs\gpu\expanded\optuna_trials.csv objective 486,VERIFIED,0.3684580417570637,0.3684580417570637
+outputs\gpu\expanded\optuna_trials.csv objective 487,VERIFIED,0.3676654926025848,0.3676654926025848
+outputs\gpu\expanded\optuna_trials.csv objective 488,VERIFIED,0.36745511862764263,0.3674551186276427
+outputs\gpu\expanded\optuna_trials.csv objective 489,VERIFIED,0.36902051076173875,0.3690205107617387
+outputs\gpu\expanded\optuna_trials.csv objective 490,VERIFIED,0.36900337591955973,0.3690033759195597
+outputs\gpu\expanded\optuna_trials.csv objective 491,VERIFIED,0.368591634833446,0.368591634833446
+outputs\gpu\expanded\optuna_trials.csv objective 492,VERIFIED,0.36842926179825203,0.368429261798252
+outputs\gpu\expanded\optuna_trials.csv objective 493,VERIFIED,0.367023630704598,0.367023630704598
+outputs\gpu\expanded\optuna_trials.csv objective 494,VERIFIED,0.3681653223338202,0.3681653223338203
+outputs\gpu\expanded\optuna_trials.csv objective 495,VERIFIED,0.3677484652175232,0.3677484652175232
+outputs\gpu\expanded\optuna_trials.csv objective 496,VERIFIED,0.3677586126945389,0.3677586126945389
+outputs\gpu\expanded\optuna_trials.csv objective 497,VERIFIED,0.36698470744069533,0.3669847074406953
+outputs\gpu\expanded\optuna_trials.csv objective 498,VERIFIED,0.3659118933063546,0.3659118933063547
+outputs\gpu\expanded\optuna_trials.csv objective 499,VERIFIED,0.36918284464995815,0.3691828446499581
+Expanded best trial,VERIFIED,465,465
+Expanded best AP rounded,VERIFIED,0.369528,0.369528
+outputs\gpu\optuna_trials.csv completed trials,VERIFIED,300,300
+outputs\gpu\optuna_trials.csv objective 0,VERIFIED,0.3532220691383016,0.3532220691383017
+outputs\gpu\optuna_trials.csv objective 1,VERIFIED,0.3573338435444877,0.3573338435444877
+outputs\gpu\optuna_trials.csv objective 2,VERIFIED,0.357393849398687,0.357393849398687
+outputs\gpu\optuna_trials.csv objective 3,VERIFIED,0.3544789708256175,0.3544789708256175
+outputs\gpu\optuna_trials.csv objective 4,VERIFIED,0.35516602897274546,0.3551660289727454
+outputs\gpu\optuna_trials.csv objective 5,VERIFIED,0.35668056650989116,0.3566805665098911
+outputs\gpu\optuna_trials.csv objective 6,VERIFIED,0.3562283024157555,0.3562283024157555
+outputs\gpu\optuna_trials.csv objective 7,VERIFIED,0.35486195601732057,0.3548619560173207
+outputs\gpu\optuna_trials.csv objective 8,VERIFIED,0.3551231765401561,0.3551231765401561
+outputs\gpu\optuna_trials.csv objective 9,VERIFIED,0.35754993692764786,0.3575499369276478
+outputs\gpu\optuna_trials.csv objective 10,VERIFIED,0.35648914564547685,0.3564891456454768
+outputs\gpu\optuna_trials.csv objective 11,VERIFIED,0.3542859239729241,0.3542859239729241
+outputs\gpu\optuna_trials.csv objective 12,VERIFIED,0.3574543891559367,0.3574543891559367
+outputs\gpu\optuna_trials.csv objective 13,VERIFIED,0.35785674210331125,0.3578567421033112
+outputs\gpu\optuna_trials.csv objective 14,VERIFIED,0.35736732624853057,0.3573673262485306
+outputs\gpu\optuna_trials.csv objective 15,VERIFIED,0.35582187749807037,0.3558218774980704
+outputs\gpu\optuna_trials.csv objective 16,VERIFIED,0.3562341541725089,0.356234154172509
+outputs\gpu\optuna_trials.csv objective 17,VERIFIED,0.3575617285837441,0.3575617285837441
+outputs\gpu\optuna_trials.csv objective 18,VERIFIED,0.3577231261422764,0.3577231261422764
+outputs\gpu\optuna_trials.csv objective 19,VERIFIED,0.3572132667332167,0.3572132667332168
+outputs\gpu\optuna_trials.csv objective 20,VERIFIED,0.35762685686122236,0.3576268568612223
+outputs\gpu\optuna_trials.csv objective 21,VERIFIED,0.35773956056839457,0.3577395605683946
+outputs\gpu\optuna_trials.csv objective 22,VERIFIED,0.35771005390202776,0.3577100539020277
+outputs\gpu\optuna_trials.csv objective 23,VERIFIED,0.35810335529795495,0.3581033552979549
+outputs\gpu\optuna_trials.csv objective 24,VERIFIED,0.3574172482669244,0.3574172482669245
+outputs\gpu\optuna_trials.csv objective 25,VERIFIED,0.35803500577979425,0.3580350057797942
+outputs\gpu\optuna_trials.csv objective 26,VERIFIED,0.3574499518053724,0.3574499518053724
+outputs\gpu\optuna_trials.csv objective 27,VERIFIED,0.35751850414173375,0.3575185041417337
+outputs\gpu\optuna_trials.csv objective 28,VERIFIED,0.35829584087507443,0.3582958408750744
+outputs\gpu\optuna_trials.csv objective 29,VERIFIED,0.3580166802387477,0.3580166802387478
+outputs\gpu\optuna_trials.csv objective 30,VERIFIED,0.35787533762818335,0.3578753376281834
+outputs\gpu\optuna_trials.csv objective 31,VERIFIED,0.3579247101294107,0.3579247101294107
+outputs\gpu\optuna_trials.csv objective 32,VERIFIED,0.35732190196943714,0.3573219019694371
+outputs\gpu\optuna_trials.csv objective 33,VERIFIED,0.3576360722688823,0.3576360722688823
+outputs\gpu\optuna_trials.csv objective 34,VERIFIED,0.3577568325468932,0.3577568325468932
+outputs\gpu\optuna_trials.csv objective 35,VERIFIED,0.35788986037388043,0.3578898603738804
+outputs\gpu\optuna_trials.csv objective 36,VERIFIED,0.3574949807803364,0.3574949807803364
+outputs\gpu\optuna_trials.csv objective 37,VERIFIED,0.35738832194784503,0.357388321947845
+outputs\gpu\optuna_trials.csv objective 38,VERIFIED,0.356877303513645,0.356877303513645
+outputs\gpu\optuna_trials.csv objective 39,VERIFIED,0.3576364766275892,0.3576364766275892
+outputs\gpu\optuna_trials.csv objective 40,VERIFIED,0.3579580433056985,0.3579580433056985
+outputs\gpu\optuna_trials.csv objective 41,VERIFIED,0.3578233970913658,0.3578233970913658
+outputs\gpu\optuna_trials.csv objective 42,VERIFIED,0.3577126635916041,0.3577126635916041
+outputs\gpu\optuna_trials.csv objective 43,VERIFIED,0.3577784336642531,0.3577784336642531
+outputs\gpu\optuna_trials.csv objective 44,VERIFIED,0.35786646775575043,0.3578664677557504
+outputs\gpu\optuna_trials.csv objective 45,VERIFIED,0.3576285053171437,0.3576285053171437
+outputs\gpu\optuna_trials.csv objective 46,VERIFIED,0.3569800203529201,0.3569800203529201
+outputs\gpu\optuna_trials.csv objective 47,VERIFIED,0.35750389902422736,0.3575038990242273
+outputs\gpu\optuna_trials.csv objective 48,VERIFIED,0.35824915663898743,0.3582491566389874
+outputs\gpu\optuna_trials.csv objective 49,VERIFIED,0.35788281449544934,0.3578828144954493
+outputs\gpu\optuna_trials.csv objective 50,VERIFIED,0.357192389776852,0.357192389776852
+outputs\gpu\optuna_trials.csv objective 51,VERIFIED,0.3574162641480319,0.3574162641480319
+outputs\gpu\optuna_trials.csv objective 52,VERIFIED,0.35791101355320426,0.3579110135532042
+outputs\gpu\optuna_trials.csv objective 53,VERIFIED,0.3578746551083582,0.3578746551083582
+outputs\gpu\optuna_trials.csv objective 54,VERIFIED,0.3579224827794716,0.3579224827794716
+outputs\gpu\optuna_trials.csv objective 55,VERIFIED,0.35715026232047303,0.357150262320473
+outputs\gpu\optuna_trials.csv objective 56,VERIFIED,0.35750562310876016,0.3575056231087603
+outputs\gpu\optuna_trials.csv objective 57,VERIFIED,0.3575047961883138,0.3575047961883138
+outputs\gpu\optuna_trials.csv objective 58,VERIFIED,0.3575345290744549,0.3575345290744549
+outputs\gpu\optuna_trials.csv objective 59,VERIFIED,0.3579137196440758,0.3579137196440758
+outputs\gpu\optuna_trials.csv objective 60,VERIFIED,0.35758545033029326,0.3575854503302932
+outputs\gpu\optuna_trials.csv objective 61,VERIFIED,0.3571659163677552,0.3571659163677552
+outputs\gpu\optuna_trials.csv objective 62,VERIFIED,0.3577394576062538,0.3577394576062538
+outputs\gpu\optuna_trials.csv objective 63,VERIFIED,0.35758598025055877,0.3575859802505587
+outputs\gpu\optuna_trials.csv objective 64,VERIFIED,0.3565970923849515,0.3565970923849515
+outputs\gpu\optuna_trials.csv objective 65,VERIFIED,0.35808244630776104,0.358082446307761
+outputs\gpu\optuna_trials.csv objective 66,VERIFIED,0.3572504195727333,0.3572504195727333
+outputs\gpu\optuna_trials.csv objective 67,VERIFIED,0.35786230546856324,0.3578623054685633
+outputs\gpu\optuna_trials.csv objective 68,VERIFIED,0.3577030646271906,0.3577030646271906
+outputs\gpu\optuna_trials.csv objective 69,VERIFIED,0.35774733048076923,0.3577473304807692
+outputs\gpu\optuna_trials.csv objective 70,VERIFIED,0.35733418850864784,0.3573341885086478
+outputs\gpu\optuna_trials.csv objective 71,VERIFIED,0.3572885993145045,0.3572885993145045
+outputs\gpu\optuna_trials.csv objective 72,VERIFIED,0.35833568126732107,0.358335681267321
+outputs\gpu\optuna_trials.csv objective 73,VERIFIED,0.35780531714297004,0.35780531714297
+outputs\gpu\optuna_trials.csv objective 74,VERIFIED,0.3574227001172394,0.3574227001172394
+outputs\gpu\optuna_trials.csv objective 75,VERIFIED,0.35817079233236054,0.3581707923323606
+outputs\gpu\optuna_trials.csv objective 76,VERIFIED,0.3576868140845024,0.3576868140845025
+outputs\gpu\optuna_trials.csv objective 77,VERIFIED,0.3579667535710241,0.3579667535710242
+outputs\gpu\optuna_trials.csv objective 78,VERIFIED,0.35788676553747534,0.3578867655374754
+outputs\gpu\optuna_trials.csv objective 79,VERIFIED,0.3579888872726931,0.3579888872726931
+outputs\gpu\optuna_trials.csv objective 80,VERIFIED,0.35811316320370196,0.3581131632037019
+outputs\gpu\optuna_trials.csv objective 81,VERIFIED,0.35749612552704013,0.3574961255270401
+outputs\gpu\optuna_trials.csv objective 82,VERIFIED,0.35797965430975215,0.3579796543097521
+outputs\gpu\optuna_trials.csv objective 83,VERIFIED,0.35700992645418106,0.357009926454181
+outputs\gpu\optuna_trials.csv objective 84,VERIFIED,0.3575432374644541,0.3575432374644542
+outputs\gpu\optuna_trials.csv objective 85,VERIFIED,0.35749336279257693,0.3574933627925769
+outputs\gpu\optuna_trials.csv objective 86,VERIFIED,0.3581958385437271,0.3581958385437271
+outputs\gpu\optuna_trials.csv objective 87,VERIFIED,0.3571348993018055,0.3571348993018055
+outputs\gpu\optuna_trials.csv objective 88,VERIFIED,0.35759290282895345,0.3575929028289534
+outputs\gpu\optuna_trials.csv objective 89,VERIFIED,0.3574589202283737,0.3574589202283738
+outputs\gpu\optuna_trials.csv objective 90,VERIFIED,0.3575389682162679,0.3575389682162679
+outputs\gpu\optuna_trials.csv objective 91,VERIFIED,0.35774793451228964,0.3577479345122897
+outputs\gpu\optuna_trials.csv objective 92,VERIFIED,0.3575898008866294,0.3575898008866294
+outputs\gpu\optuna_trials.csv objective 93,VERIFIED,0.3574473291313052,0.3574473291313052
+outputs\gpu\optuna_trials.csv objective 94,VERIFIED,0.35774507766601643,0.3577450776660164
+outputs\gpu\optuna_trials.csv objective 95,VERIFIED,0.3577971783171076,0.3577971783171076
+outputs\gpu\optuna_trials.csv objective 96,VERIFIED,0.35771927272385934,0.3577192727238593
+outputs\gpu\optuna_trials.csv objective 97,VERIFIED,0.35801374016602544,0.3580137401660255
+outputs\gpu\optuna_trials.csv objective 98,VERIFIED,0.35741125124665274,0.3574112512466528
+outputs\gpu\optuna_trials.csv objective 99,VERIFIED,0.35724817847299173,0.3572481784729917
+outputs\gpu\optuna_trials.csv objective 100,VERIFIED,0.3576878444100915,0.3576878444100915
+outputs\gpu\optuna_trials.csv objective 101,VERIFIED,0.35762563034509415,0.3576256303450941
+outputs\gpu\optuna_trials.csv objective 102,VERIFIED,0.3580473599726563,0.3580473599726563
+outputs\gpu\optuna_trials.csv objective 103,VERIFIED,0.3579408189739546,0.3579408189739546
+outputs\gpu\optuna_trials.csv objective 104,VERIFIED,0.3573579256182536,0.3573579256182536
+outputs\gpu\optuna_trials.csv objective 105,VERIFIED,0.357647631020143,0.3576476310201431
+outputs\gpu\optuna_trials.csv objective 106,VERIFIED,0.3583232472720825,0.3583232472720825
+outputs\gpu\optuna_trials.csv objective 107,VERIFIED,0.3575361103825172,0.3575361103825172
+outputs\gpu\optuna_trials.csv objective 108,VERIFIED,0.3579055635975649,0.3579055635975649
+outputs\gpu\optuna_trials.csv objective 109,VERIFIED,0.35814338093349735,0.3581433809334974
+outputs\gpu\optuna_trials.csv objective 110,VERIFIED,0.357598354466847,0.357598354466847
+outputs\gpu\optuna_trials.csv objective 111,VERIFIED,0.35681805030566355,0.3568180503056635
+outputs\gpu\optuna_trials.csv objective 112,VERIFIED,0.3572441765685741,0.3572441765685741
+outputs\gpu\optuna_trials.csv objective 113,VERIFIED,0.3578608354232071,0.3578608354232072
+outputs\gpu\optuna_trials.csv objective 114,VERIFIED,0.357603696674063,0.357603696674063
+outputs\gpu\optuna_trials.csv objective 115,VERIFIED,0.3578362843526917,0.3578362843526917
+outputs\gpu\optuna_trials.csv objective 116,VERIFIED,0.35812198136287715,0.3581219813628771
+outputs\gpu\optuna_trials.csv objective 117,VERIFIED,0.35786346008470143,0.3578634600847015
+outputs\gpu\optuna_trials.csv objective 118,VERIFIED,0.35809605927657745,0.3580960592765774
+outputs\gpu\optuna_trials.csv objective 119,VERIFIED,0.3579223118182055,0.3579223118182055
+outputs\gpu\optuna_trials.csv objective 120,VERIFIED,0.35807220451551136,0.3580722045155113
+outputs\gpu\optuna_trials.csv objective 121,VERIFIED,0.3579734138482787,0.3579734138482787
+outputs\gpu\optuna_trials.csv objective 122,VERIFIED,0.357961672870822,0.3579616728708221
+outputs\gpu\optuna_trials.csv objective 123,VERIFIED,0.35756939938331933,0.3575693993833193
+outputs\gpu\optuna_trials.csv objective 124,VERIFIED,0.3579514755299596,0.3579514755299596
+outputs\gpu\optuna_trials.csv objective 125,VERIFIED,0.35778997577356714,0.3577899757735672
+outputs\gpu\optuna_trials.csv objective 126,VERIFIED,0.3575341548027305,0.3575341548027306
+outputs\gpu\optuna_trials.csv objective 127,VERIFIED,0.35789540571790707,0.3578954057179071
+outputs\gpu\optuna_trials.csv objective 128,VERIFIED,0.3580283038390614,0.3580283038390614
+outputs\gpu\optuna_trials.csv objective 129,VERIFIED,0.3572872977047581,0.3572872977047581
+outputs\gpu\optuna_trials.csv objective 130,VERIFIED,0.35842264603204127,0.3584226460320412
+outputs\gpu\optuna_trials.csv objective 131,VERIFIED,0.3576596579607405,0.3576596579607405
+outputs\gpu\optuna_trials.csv objective 132,VERIFIED,0.35764485069808155,0.3576448506980816
+outputs\gpu\optuna_trials.csv objective 133,VERIFIED,0.35779328508203423,0.3577932850820342
+outputs\gpu\optuna_trials.csv objective 134,VERIFIED,0.35766041262213893,0.3576604126221389
+outputs\gpu\optuna_trials.csv objective 135,VERIFIED,0.35770987981461794,0.357709879814618
+outputs\gpu\optuna_trials.csv objective 136,VERIFIED,0.35730856402761146,0.3573085640276114
+outputs\gpu\optuna_trials.csv objective 137,VERIFIED,0.3579803985372658,0.3579803985372658
+outputs\gpu\optuna_trials.csv objective 138,VERIFIED,0.35747397388585983,0.3574739738858598
+outputs\gpu\optuna_trials.csv objective 139,VERIFIED,0.35825572004544587,0.3582557200454458
+outputs\gpu\optuna_trials.csv objective 140,VERIFIED,0.3579953098850434,0.3579953098850434
+outputs\gpu\optuna_trials.csv objective 141,VERIFIED,0.3574364648774509,0.357436464877451
+outputs\gpu\optuna_trials.csv objective 142,VERIFIED,0.357665540913019,0.357665540913019
+outputs\gpu\optuna_trials.csv objective 143,VERIFIED,0.35700834139543475,0.3570083413954347
+outputs\gpu\optuna_trials.csv objective 144,VERIFIED,0.3582690471786078,0.3582690471786078
+outputs\gpu\optuna_trials.csv objective 145,VERIFIED,0.35709703736845766,0.3570970373684576
+outputs\gpu\optuna_trials.csv objective 146,VERIFIED,0.35796155875783137,0.3579615587578313
+outputs\gpu\optuna_trials.csv objective 147,VERIFIED,0.358253334114292,0.358253334114292
+outputs\gpu\optuna_trials.csv objective 148,VERIFIED,0.3578336926685985,0.3578336926685985
+outputs\gpu\optuna_trials.csv objective 149,VERIFIED,0.35868848270740283,0.3586884827074029
+outputs\gpu\optuna_trials.csv objective 150,VERIFIED,0.3559887122836405,0.3559887122836405
+outputs\gpu\optuna_trials.csv objective 151,VERIFIED,0.35725652541103897,0.3572565254110391
+outputs\gpu\optuna_trials.csv objective 152,VERIFIED,0.35763457219606737,0.3576345721960674
+outputs\gpu\optuna_trials.csv objective 153,VERIFIED,0.35755806808260315,0.3575580680826031
+outputs\gpu\optuna_trials.csv objective 154,VERIFIED,0.35860603241996536,0.3586060324199654
+outputs\gpu\optuna_trials.csv objective 155,VERIFIED,0.35779687369278595,0.3577968736927859
+outputs\gpu\optuna_trials.csv objective 156,VERIFIED,0.3579762172331642,0.3579762172331642
+outputs\gpu\optuna_trials.csv objective 157,VERIFIED,0.3577162382653616,0.3577162382653616
+outputs\gpu\optuna_trials.csv objective 158,VERIFIED,0.35779031689013974,0.3577903168901397
+outputs\gpu\optuna_trials.csv objective 159,VERIFIED,0.35671123388000003,0.35671123388
+outputs\gpu\optuna_trials.csv objective 160,VERIFIED,0.35821240860967224,0.3582124086096722
+outputs\gpu\optuna_trials.csv objective 161,VERIFIED,0.35805493903849417,0.3580549390384941
+outputs\gpu\optuna_trials.csv objective 162,VERIFIED,0.3576491008823804,0.3576491008823805
+outputs\gpu\optuna_trials.csv objective 163,VERIFIED,0.3583972377163527,0.3583972377163527
+outputs\gpu\optuna_trials.csv objective 164,VERIFIED,0.3578234500395188,0.3578234500395188
+outputs\gpu\optuna_trials.csv objective 165,VERIFIED,0.357396628548982,0.357396628548982
+outputs\gpu\optuna_trials.csv objective 166,VERIFIED,0.3579005706244147,0.3579005706244147
+outputs\gpu\optuna_trials.csv objective 167,VERIFIED,0.3579555166885544,0.3579555166885544
+outputs\gpu\optuna_trials.csv objective 168,VERIFIED,0.35676186125807474,0.3567618612580747
+outputs\gpu\optuna_trials.csv objective 169,VERIFIED,0.35793330099194787,0.3579333009919479
+outputs\gpu\optuna_trials.csv objective 170,VERIFIED,0.3579137967899276,0.3579137967899277
+outputs\gpu\optuna_trials.csv objective 171,VERIFIED,0.3576324055874231,0.3576324055874231
+outputs\gpu\optuna_trials.csv objective 172,VERIFIED,0.3565613944693892,0.3565613944693892
+outputs\gpu\optuna_trials.csv objective 173,VERIFIED,0.3575576052905545,0.3575576052905545
+outputs\gpu\optuna_trials.csv objective 174,VERIFIED,0.35776541662013334,0.3577654166201334
+outputs\gpu\optuna_trials.csv objective 175,VERIFIED,0.3575186665174603,0.3575186665174603
+outputs\gpu\optuna_trials.csv objective 176,VERIFIED,0.35781925899774153,0.3578192589977415
+outputs\gpu\optuna_trials.csv objective 177,VERIFIED,0.35726872356698375,0.3572687235669837
+outputs\gpu\optuna_trials.csv objective 178,VERIFIED,0.35728128805374215,0.3572812880537421
+outputs\gpu\optuna_trials.csv objective 179,VERIFIED,0.3578715139688123,0.3578715139688124
+outputs\gpu\optuna_trials.csv objective 180,VERIFIED,0.35754370532303864,0.3575437053230386
+outputs\gpu\optuna_trials.csv objective 181,VERIFIED,0.3586448358505532,0.3586448358505532
+outputs\gpu\optuna_trials.csv objective 182,VERIFIED,0.35766523399414973,0.3576652339941497
+outputs\gpu\optuna_trials.csv objective 183,VERIFIED,0.3578741357032147,0.3578741357032147
+outputs\gpu\optuna_trials.csv objective 184,VERIFIED,0.3576666052898155,0.3576666052898155
+outputs\gpu\optuna_trials.csv objective 185,VERIFIED,0.35810632085490396,0.3581063208549039
+outputs\gpu\optuna_trials.csv objective 186,VERIFIED,0.35840697906202695,0.358406979062027
+outputs\gpu\optuna_trials.csv objective 187,VERIFIED,0.35816826285845876,0.3581682628584587
+outputs\gpu\optuna_trials.csv objective 188,VERIFIED,0.3578056417765993,0.3578056417765993
+outputs\gpu\optuna_trials.csv objective 189,VERIFIED,0.3575645492793753,0.3575645492793755
+outputs\gpu\optuna_trials.csv objective 190,VERIFIED,0.3578095051016925,0.3578095051016925
+outputs\gpu\optuna_trials.csv objective 191,VERIFIED,0.35758656292431473,0.3575865629243148
+outputs\gpu\optuna_trials.csv objective 192,VERIFIED,0.35803402093690107,0.358034020936901
+outputs\gpu\optuna_trials.csv objective 193,VERIFIED,0.3579164178330518,0.3579164178330518
+outputs\gpu\optuna_trials.csv objective 194,VERIFIED,0.3581217111724387,0.3581217111724388
+outputs\gpu\optuna_trials.csv objective 195,VERIFIED,0.3581036398107853,0.3581036398107853
+outputs\gpu\optuna_trials.csv objective 196,VERIFIED,0.3580898170636761,0.3580898170636761
+outputs\gpu\optuna_trials.csv objective 197,VERIFIED,0.35750019238884273,0.3575001923888427
+outputs\gpu\optuna_trials.csv objective 198,VERIFIED,0.35777636623156167,0.3577763662315616
+outputs\gpu\optuna_trials.csv objective 199,VERIFIED,0.3575859204838485,0.3575859204838486
+outputs\gpu\optuna_trials.csv objective 200,VERIFIED,0.3582676697572291,0.3582676697572291
+outputs\gpu\optuna_trials.csv objective 201,VERIFIED,0.3580085088459053,0.3580085088459053
+outputs\gpu\optuna_trials.csv objective 202,VERIFIED,0.35812303132389495,0.358123031323895
+outputs\gpu\optuna_trials.csv objective 203,VERIFIED,0.357501368752352,0.357501368752352
+outputs\gpu\optuna_trials.csv objective 204,VERIFIED,0.35798737747252213,0.3579873774725221
+outputs\gpu\optuna_trials.csv objective 205,VERIFIED,0.3581357881603271,0.3581357881603271
+outputs\gpu\optuna_trials.csv objective 206,VERIFIED,0.35761114195127003,0.35761114195127
+outputs\gpu\optuna_trials.csv objective 207,VERIFIED,0.3581120136502322,0.3581120136502322
+outputs\gpu\optuna_trials.csv objective 208,VERIFIED,0.35736518930606986,0.3573651893060699
+outputs\gpu\optuna_trials.csv objective 209,VERIFIED,0.3576908310336768,0.3576908310336769
+outputs\gpu\optuna_trials.csv objective 210,VERIFIED,0.35804280323616466,0.3580428032361646
+outputs\gpu\optuna_trials.csv objective 211,VERIFIED,0.35800521495412085,0.3580052149541209
+outputs\gpu\optuna_trials.csv objective 212,VERIFIED,0.3567099098897087,0.3567099098897087
+outputs\gpu\optuna_trials.csv objective 213,VERIFIED,0.3583036633117513,0.3583036633117513
+outputs\gpu\optuna_trials.csv objective 214,VERIFIED,0.35779149738118354,0.3577914973811835
+outputs\gpu\optuna_trials.csv objective 215,VERIFIED,0.3574816682279747,0.3574816682279748
+outputs\gpu\optuna_trials.csv objective 216,VERIFIED,0.35775124762196286,0.3577512476219628
+outputs\gpu\optuna_trials.csv objective 217,VERIFIED,0.35789957041274917,0.3578995704127491
+outputs\gpu\optuna_trials.csv objective 218,VERIFIED,0.35794437932973366,0.3579443793297336
+outputs\gpu\optuna_trials.csv objective 219,VERIFIED,0.35741122127147323,0.3574112212714732
+outputs\gpu\optuna_trials.csv objective 220,VERIFIED,0.3573605706928526,0.3573605706928526
+outputs\gpu\optuna_trials.csv objective 221,VERIFIED,0.35779079637269345,0.3577907963726935
+outputs\gpu\optuna_trials.csv objective 222,VERIFIED,0.3582504825542825,0.3582504825542825
+outputs\gpu\optuna_trials.csv objective 223,VERIFIED,0.3580670160599298,0.3580670160599298
+outputs\gpu\optuna_trials.csv objective 224,VERIFIED,0.35767563469286284,0.3576756346928628
+outputs\gpu\optuna_trials.csv objective 225,VERIFIED,0.35786679701577434,0.3578667970157743
+outputs\gpu\optuna_trials.csv objective 226,VERIFIED,0.35778231420220913,0.3577823142022092
+outputs\gpu\optuna_trials.csv objective 227,VERIFIED,0.3570529896459483,0.3570529896459484
+outputs\gpu\optuna_trials.csv objective 228,VERIFIED,0.35771389047135643,0.3577138904713564
+outputs\gpu\optuna_trials.csv objective 229,VERIFIED,0.35734659749882497,0.3573465974988249
+outputs\gpu\optuna_trials.csv objective 230,VERIFIED,0.3578523397053215,0.3578523397053215
+outputs\gpu\optuna_trials.csv objective 231,VERIFIED,0.3580035615379698,0.3580035615379698
+outputs\gpu\optuna_trials.csv objective 232,VERIFIED,0.3581645216604312,0.3581645216604312
+outputs\gpu\optuna_trials.csv objective 233,VERIFIED,0.35791785239568713,0.3579178523956872
+outputs\gpu\optuna_trials.csv objective 234,VERIFIED,0.35813336001956725,0.3581333600195673
+outputs\gpu\optuna_trials.csv objective 235,VERIFIED,0.3582361615914311,0.3582361615914311
+outputs\gpu\optuna_trials.csv objective 236,VERIFIED,0.3574075689672355,0.3574075689672355
+outputs\gpu\optuna_trials.csv objective 237,VERIFIED,0.3577354263477943,0.3577354263477943
+outputs\gpu\optuna_trials.csv objective 238,VERIFIED,0.3582176537691221,0.3582176537691221
+outputs\gpu\optuna_trials.csv objective 239,VERIFIED,0.3573139511561836,0.3573139511561836
+outputs\gpu\optuna_trials.csv objective 240,VERIFIED,0.3578269554786313,0.3578269554786313
+outputs\gpu\optuna_trials.csv objective 241,VERIFIED,0.3576666393998882,0.3576666393998882
+outputs\gpu\optuna_trials.csv objective 242,VERIFIED,0.35813461116555184,0.3581346111655519
+outputs\gpu\optuna_trials.csv objective 243,VERIFIED,0.3571336857279,0.3571336857279
+outputs\gpu\optuna_trials.csv objective 244,VERIFIED,0.35757641062966744,0.3575764106296675
+outputs\gpu\optuna_trials.csv objective 245,VERIFIED,0.3576726341279879,0.3576726341279879
+outputs\gpu\optuna_trials.csv objective 246,VERIFIED,0.3574321457763971,0.3574321457763971
+outputs\gpu\optuna_trials.csv objective 247,VERIFIED,0.35780016727047914,0.3578001672704792
+outputs\gpu\optuna_trials.csv objective 248,VERIFIED,0.3583768628248736,0.3583768628248737
+outputs\gpu\optuna_trials.csv objective 249,VERIFIED,0.3570199204235025,0.3570199204235025
+outputs\gpu\optuna_trials.csv objective 250,VERIFIED,0.35798699766049874,0.3579869976604987
+outputs\gpu\optuna_trials.csv objective 251,VERIFIED,0.3581727784072199,0.3581727784072199
+outputs\gpu\optuna_trials.csv objective 252,VERIFIED,0.3581401878667268,0.3581401878667269
+outputs\gpu\optuna_trials.csv objective 253,VERIFIED,0.3579370905356372,0.3579370905356372
+outputs\gpu\optuna_trials.csv objective 254,VERIFIED,0.35707925605000884,0.3570792560500088
+outputs\gpu\optuna_trials.csv objective 255,VERIFIED,0.35755720288407106,0.357557202884071
+outputs\gpu\optuna_trials.csv objective 256,VERIFIED,0.35711529325963287,0.3571152932596329
+outputs\gpu\optuna_trials.csv objective 257,VERIFIED,0.3576459523910569,0.3576459523910569
+outputs\gpu\optuna_trials.csv objective 258,VERIFIED,0.3579698867831091,0.3579698867831091
+outputs\gpu\optuna_trials.csv objective 259,VERIFIED,0.35830500626823203,0.3583050062682321
+outputs\gpu\optuna_trials.csv objective 260,VERIFIED,0.35766533655696503,0.357665336556965
+outputs\gpu\optuna_trials.csv objective 261,VERIFIED,0.3581779445851237,0.3581779445851237
+outputs\gpu\optuna_trials.csv objective 262,VERIFIED,0.35719530798518084,0.3571953079851808
+outputs\gpu\optuna_trials.csv objective 263,VERIFIED,0.3574843376822585,0.3574843376822585
+outputs\gpu\optuna_trials.csv objective 264,VERIFIED,0.35856178243880726,0.3585617824388072
+outputs\gpu\optuna_trials.csv objective 265,VERIFIED,0.35749802167364625,0.3574980216736462
+outputs\gpu\optuna_trials.csv objective 266,VERIFIED,0.35793333030605406,0.3579333303060541
+outputs\gpu\optuna_trials.csv objective 267,VERIFIED,0.35783512253517796,0.3578351225351779
+outputs\gpu\optuna_trials.csv objective 268,VERIFIED,0.3581777703410188,0.3581777703410188
+outputs\gpu\optuna_trials.csv objective 269,VERIFIED,0.35761819078219537,0.3576181907821953
+outputs\gpu\optuna_trials.csv objective 270,VERIFIED,0.35642989194207847,0.3564298919420784
+outputs\gpu\optuna_trials.csv objective 271,VERIFIED,0.35765107125774187,0.3576510712577418
+outputs\gpu\optuna_trials.csv objective 272,VERIFIED,0.3574648085707271,0.3574648085707272
+outputs\gpu\optuna_trials.csv objective 273,VERIFIED,0.35761799140405165,0.3576179914040517
+outputs\gpu\optuna_trials.csv objective 274,VERIFIED,0.3573135263304781,0.3573135263304781
+outputs\gpu\optuna_trials.csv objective 275,VERIFIED,0.35783053308569607,0.357830533085696
+outputs\gpu\optuna_trials.csv objective 276,VERIFIED,0.35768471660551565,0.3576847166055157
+outputs\gpu\optuna_trials.csv objective 277,VERIFIED,0.35802408182917267,0.3580240818291726
+outputs\gpu\optuna_trials.csv objective 278,VERIFIED,0.35733815400829266,0.3573381540082926
+outputs\gpu\optuna_trials.csv objective 279,VERIFIED,0.35788956664567806,0.357889566645678
+outputs\gpu\optuna_trials.csv objective 280,VERIFIED,0.35739275023952083,0.3573927502395208
+outputs\gpu\optuna_trials.csv objective 281,VERIFIED,0.3576822042331474,0.3576822042331474
+outputs\gpu\optuna_trials.csv objective 282,VERIFIED,0.3577307671519172,0.3577307671519172
+outputs\gpu\optuna_trials.csv objective 283,VERIFIED,0.35740050898703385,0.3574005089870338
+outputs\gpu\optuna_trials.csv objective 284,VERIFIED,0.3577006257034327,0.3577006257034327
+outputs\gpu\optuna_trials.csv objective 285,VERIFIED,0.3568671123899542,0.3568671123899543
+outputs\gpu\optuna_trials.csv objective 286,VERIFIED,0.3573909927975878,0.3573909927975878
+outputs\gpu\optuna_trials.csv objective 287,VERIFIED,0.3582283709448024,0.3582283709448024
+outputs\gpu\optuna_trials.csv objective 288,VERIFIED,0.3582128099660786,0.3582128099660786
+outputs\gpu\optuna_trials.csv objective 289,VERIFIED,0.35801612084385853,0.3580161208438586
+outputs\gpu\optuna_trials.csv objective 290,VERIFIED,0.357680528361689,0.357680528361689
+outputs\gpu\optuna_trials.csv objective 291,VERIFIED,0.35726322732175614,0.3572632273217561
+outputs\gpu\optuna_trials.csv objective 292,VERIFIED,0.3577291521441943,0.3577291521441944
+outputs\gpu\optuna_trials.csv objective 293,VERIFIED,0.3575059348206242,0.3575059348206242
+outputs\gpu\optuna_trials.csv objective 294,VERIFIED,0.35828873950760926,0.3582887395076092
+outputs\gpu\optuna_trials.csv objective 295,VERIFIED,0.3577848258126937,0.3577848258126937
+outputs\gpu\optuna_trials.csv objective 296,VERIFIED,0.35739867361914807,0.357398673619148
+outputs\gpu\optuna_trials.csv objective 297,VERIFIED,0.35787555902673995,0.35787555902674
+outputs\gpu\optuna_trials.csv objective 298,VERIFIED,0.3583876245469151,0.3583876245469151
+outputs\gpu\optuna_trials.csv objective 299,VERIFIED,0.3581121230829436,0.3581121230829436
+Calibration evaluation count,RECALCULATED,59279,59279
+Calibration Platt scaling average_precision,RECALCULATED,0.2936599392925435,0.2936599392925435
+Calibration Platt scaling roc_auc,RECALCULATED,0.6086121444320317,0.6086121444320317
+Calibration Platt scaling brier_score,RECALCULATED,0.16802436382433433,0.1680243638243343
+Calibration Platt scaling log_loss,RECALCULATED,0.5159883032544191,0.5159883032544191
+Platt scaling mean probability,RECALCULATED,0.22619962654775053,0.2261996265477505
+Platt scaling observed rate,RECALCULATED,0.22122505440375176,0.2212250544037517
+Platt scaling ECE from saved bins,VERIFIED,0.004974572143998761,0.0049745721439988
+Platt scaling bin count,VERIFIED,59279,59279
+Calibration Isotonic regression average_precision,RECALCULATED,0.288995492551731,0.288995492551731
+Calibration Isotonic regression roc_auc,RECALCULATED,0.6081102034346072,0.6081102034346072
+Calibration Isotonic regression brier_score,RECALCULATED,0.1681453143205908,0.1681453143205908
+Calibration Isotonic regression log_loss,RECALCULATED,0.5169931605141012,0.5169931605141012
+Isotonic regression mean probability,RECALCULATED,0.22491313578921054,0.2249131357892106
+Isotonic regression observed rate,RECALCULATED,0.22122505440375176,0.2212250544037517
+Isotonic regression ECE from saved bins,VERIFIED,0.004207315805439493,0.0042073158054395
+Isotonic regression bin count,VERIFIED,59279,59279
+Calibration Uncalibrated average_precision,RECALCULATED,0.2936599392925435,0.2936599392925435
+Calibration Uncalibrated roc_auc,RECALCULATED,0.6086121444320317,0.6086121444320317
+Calibration Uncalibrated brier_score,RECALCULATED,0.1683698172376156,0.1683698172376156
+Calibration Uncalibrated log_loss,RECALCULATED,0.5171596028695099,0.5171596028695099
+Uncalibrated mean probability,RECALCULATED,0.22991851948980244,0.2299185194898024
+Uncalibrated observed rate,RECALCULATED,0.22122505440375176,0.2212250544037517
+Uncalibrated ECE from saved bins,VERIFIED,0.012698680361949391,0.0126986803619494
+Uncalibrated bin count,VERIFIED,59279,59279
+ECE reduction rounded percent,VERIFIED,60.8,60.8
+ECE bin reconstruction,LIMITED,Bin edge convention not verified; ECE checked from saved reliability bins,
+Confidence baseline rate,RECALCULATED,0.22122505440375176,0.2212250544037517
+Daily top 10% count,RECALCULATED,6000,6000
+Daily top 10% coverage,RECALCULATED,0.10121628232595017,0.1012162823259501
+Daily top 10% precision,RECALCULATED,0.3255,0.3255
+Daily top 10% mean probability,RECALCULATED,0.3364011563664252,0.3364011563664252
+Daily top 10% lift,RECALCULATED,1.4713523333841696,1.4713523333841696
+Daily top 5% count,RECALCULATED,3000,3000
+Daily top 5% coverage,RECALCULATED,0.05060814116297509,0.050608141162975
+Daily top 5% precision,RECALCULATED,0.3446666666666667,0.3446666666666667
+Daily top 5% mean probability,RECALCULATED,0.3557238047452066,0.3557238047452066
+Daily top 5% lift,RECALCULATED,1.5579911036551268,1.5579911036551268
+Daily top 1% count,RECALCULATED,625,625
+Daily top 1% coverage,RECALCULATED,0.010543362742286476,0.0105433627422864
+Daily top 1% precision,RECALCULATED,0.3616,0.3616
+Daily top 1% mean probability,RECALCULATED,0.3838030876185285,0.3838030876185285
+Daily top 1% lift,RECALCULATED,1.6345345737379897,1.6345345737379895

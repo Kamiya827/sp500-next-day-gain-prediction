@@ -14,9 +14,9 @@ DATA = Path("presentation/figure_data")
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
 BLUE = "#0072B2"
-ORANGE = "#E69F00"
-GREEN = "#009E73"
-GRAY = "#999999"
+ORANGE = "#D55E00"
+GREEN = "#007A59"
+GRAY = "#707070"
 BLACK = "#222222"
 NAVY = "#142B45"
 RED = "#D55E00"
@@ -25,7 +25,11 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 16,
     "axes.titlesize": 22,
-    "axes.labelsize": 17,
+    "axes.labelsize": 18,
+    "xtick.color": "#222222",
+    "ytick.color": "#222222",
+    "axes.labelcolor": "#222222",
+    "axes.edgecolor": "#222222",
     "axes.spines.top": False,
     "axes.spines.right": False,
     "figure.facecolor": "white",
@@ -37,11 +41,13 @@ plt.rcParams.update({
 
 def save(fig, filename):
     path = OUTPUT / filename
+    if filename[:2] in {"01", "02", "03", "04", "05", "10", "11"}:
+        fig.subplots_adjust(left=0.035, right=0.965, bottom=0.06, top=0.96)
     fig.savefig(
         path,
         dpi=300,
-        bbox_inches="tight",
-        pad_inches=0.15,
+
+
     )
     plt.close(fig)
     print(f"Saved: {path}")
@@ -49,7 +55,7 @@ def save(fig, filename):
 
 # 01: Prediction target
 
-fig, ax = plt.subplots(figsize=(12, 5))
+fig, ax = plt.subplots(figsize=(13, 5))
 
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 5)
@@ -59,7 +65,7 @@ ax.plot(
     [0.8, 1.5, 2.2, 2.9, 3.6, 4.3, 5.0],
     [1.7, 2.1, 1.9, 2.6, 2.3, 2.8, 3.0],
     color=BLUE,
-    linewidth=3,
+    linewidth=3.5,
     marker="o",
     markersize=6,
 )
@@ -76,7 +82,7 @@ ax.axvline(
     ymin=0.14,
     color=GRAY,
     linestyle="--",
-    linewidth=2,
+    linewidth=2.5,
 )
 
 ax.text(
@@ -125,9 +131,9 @@ for y, title, detail, color in [
     patch = FancyBboxPatch(
         (7.2, y), 3.8, 1.1,
         boxstyle="round,pad=0.05",
-        facecolor=color,
+        facecolor="#E0EDF5" if color == BLUE else "#E5E5E5",
         edgecolor=color,
-        alpha=0.12,
+        linewidth=2.5,
     )
     ax.add_patch(patch)
 
@@ -185,7 +191,7 @@ assert total == 1100462
 assert positive == 268831
 assert negative == 831631
 
-fig, ax = plt.subplots(figsize=(11, 5.5))
+fig, ax = plt.subplots(figsize=(9, 6))
 
 ax.pie(
     [positive, negative],
@@ -217,35 +223,39 @@ ax.text(
 )
 
 ax.text(
-    1.4, 0.55,
+    0, -1.25,
     "Gain of at least 1%",
+    ha="center",
     fontsize=20,
     fontweight="bold",
     color=BLUE,
 )
 
 ax.text(
-    1.4, 0.27,
+    0, -1.52,
     f"{positive:,} observations",
+    ha="center",
     fontsize=17,
 )
 
 ax.text(
-    1.4, -0.20,
+    0, -1.90,
     "All other outcomes",
+    ha="center",
     fontsize=20,
     fontweight="bold",
     color="#555555",
 )
 
 ax.text(
-    1.4, -0.48,
+    0, -2.17,
     f"{negative:,} observations ({negative / total:.2%})",
+    ha="center",
     fontsize=17,
 )
 
-ax.set_xlim(-1.2, 4.5)
-ax.set_ylim(-1.15, 1.15)
+ax.set_xlim(-2.6, 2.6)
+ax.set_ylim(-2.4, 1.15)
 ax.axis("off")
 
 save(fig, "02_target_distribution.png")
@@ -261,7 +271,7 @@ assert attrition["removed"].sum() == (
     attrition["observations"].iloc[0] - total
 )
 
-fig, ax = plt.subplots(figsize=(14, 5.5))
+fig, ax = plt.subplots(figsize=(13, 5))
 
 ax.set_xlim(0, 14)
 ax.set_ylim(0, 5.5)
@@ -283,9 +293,9 @@ for i, row in attrition.iterrows():
     patch = FancyBboxPatch(
         (x, 2.0), 3.05, 2.0,
         boxstyle="round,pad=0.04",
-        facecolor=color,
+        facecolor="#E0EDF5" if color == BLUE else "#E5E5E5",
         edgecolor=color,
-        alpha=0.12,
+        linewidth=2.5,
     )
 
     ax.add_patch(patch)
@@ -364,7 +374,7 @@ print("\nInitial presentation figures generated.")
 
 # 04: Exceptional market closure
 
-fig, ax = plt.subplots(figsize=(12, 4.5))
+fig, ax = plt.subplots(figsize=(7.2, 6))
 
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 4.5)
@@ -379,7 +389,7 @@ days = [
 ax.plot(
     [2, 10], [2.2, 2.2],
     color=GRAY,
-    linewidth=2,
+    linewidth=2.5,
     linestyle="--",
 )
 
@@ -395,7 +405,7 @@ for x, date, status, color in days:
     ax.text(
         x, 3.0, date,
         ha="center",
-        fontsize=23,
+        fontsize=16,
         fontweight="bold",
         color=NAVY,
     )
@@ -403,7 +413,7 @@ for x, date, status, color in days:
     ax.text(
         x, 1.45, status,
         ha="center",
-        fontsize=17,
+        fontsize=14,
         fontweight="bold",
         color=color,
     )
@@ -424,23 +434,23 @@ ax.text(
     6, 4.15,
     "Consecutive trading sessions",
     ha="center",
-    fontsize=20,
+    fontsize=16,
     fontweight="bold",
     color=BLUE,
 )
 
 ax.text(
     6, 0.95,
-    "National day of mourning for Jimmy Carter",
+    "National day of mourning\nfor Jimmy Carter",
     ha="center",
-    fontsize=15,
+    fontsize=14,
 )
 
 ax.text(
-    6, 0.25,
-    "2025 | Exchange closure, not a missing price observation",
+    6, 0.18,
+    "2025 | Exchange closure,\nnot missing data",
     ha="center",
-    fontsize=15,
+    fontsize=14,
     color=NAVY,
 )
 
@@ -449,7 +459,7 @@ save(fig, "04_market_closure.png")
 
 # 05: Missing trading session
 
-fig, ax = plt.subplots(figsize=(12, 4.5))
+fig, ax = plt.subplots(figsize=(7.2, 6))
 
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 4.5)
@@ -464,7 +474,7 @@ days = [
 ax.plot(
     [2, 10], [2.2, 2.2],
     color=GRAY,
-    linewidth=2,
+    linewidth=2.5,
     linestyle="--",
 )
 
@@ -480,7 +490,7 @@ for x, date, price, color in days:
     ax.text(
         x, 3.0, date,
         ha="center",
-        fontsize=23,
+        fontsize=16,
         fontweight="bold",
         color=NAVY,
     )
@@ -488,7 +498,7 @@ for x, date, price, color in days:
     ax.text(
         x, 1.45, price,
         ha="center",
-        fontsize=21,
+        fontsize=14,
         fontweight="bold",
         color=color,
     )
@@ -507,25 +517,25 @@ ax.annotate(
 
 ax.text(
     6, 4.15,
-    "3% change across two trading sessions",
+    "3% change across two sessions",
     ha="center",
-    fontsize=20,
+    fontsize=16,
     fontweight="bold",
     color=RED,
 )
 
 ax.text(
     6, 0.85,
-    "Monday's next session target is unavailable.",
+    "Monday's next session target\nis unavailable.",
     ha="center",
-    fontsize=19,
+    fontsize=14,
     fontweight="bold",
     color=NAVY,
 )
 
 ax.text(
-    6, 0.25,
-    "Illustrative example | Missing prices are not imputed",
+    6, 0.18,
+    "Illustrative example |\nNo price imputation",
     ha="center",
     fontsize=14,
 )
@@ -540,7 +550,7 @@ quality = quality.sort_values("observations")
 
 assert quality["observations"].sum() == 4545
 
-fig, ax = plt.subplots(figsize=(11, 5.5))
+fig, ax = plt.subplots(figsize=(10.8, 6))
 
 bars = ax.barh(
     quality["reason"],
@@ -560,14 +570,8 @@ ax.bar_label(
 ax.set_xlim(0, 2600)
 ax.set_xlabel("Observations excluded")
 
-ax.set_title(
-    "4,545 price quality exclusions",
-    fontweight="bold",
-    color=NAVY,
-    pad=18,
-)
 
-ax.grid(axis="x", alpha=0.15)
+ax.grid(axis="x", alpha=0.28)
 ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
@@ -593,7 +597,7 @@ labels = {
 
 missing["label"] = missing["feature"].map(labels)
 
-fig, ax = plt.subplots(figsize=(12, 6.5))
+fig, ax = plt.subplots(figsize=(10.8, 6))
 
 bars = ax.barh(
     missing["label"],
@@ -618,14 +622,8 @@ ax.bar_label(
 ax.set_xlim(0, 9600)
 ax.set_xlabel("Observations with missing values")
 
-ax.set_title(
-    "Longer historical windows require more complete data",
-    fontweight="bold",
-    color=NAVY,
-    pad=18,
-)
 
-ax.grid(axis="x", alpha=0.15)
+ax.grid(axis="x", alpha=0.28)
 ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
@@ -649,7 +647,7 @@ print("\nSeven presentation figures generated.")
 
 # 08: Historical membership and survivorship bias
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(12, 5))
 
 ax.set_xlim(2015.5, 2026.2)
 ax.set_ylim(-0.8, 4.2)
@@ -694,16 +692,10 @@ ax.set_yticks(
 
 ax.set_xticks(range(2016, 2026))
 
-ax.set_title(
-    "Index membership changes over time",
-    fontweight="bold",
-    color=NAVY,
-    pad=20,
-)
 
 ax.set_xlabel("Calendar year")
 
-ax.grid(axis="x", alpha=0.15)
+ax.grid(axis="x", alpha=0.28)
 ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
@@ -727,14 +719,14 @@ coverage = pd.read_csv(
     "outputs/gpu/expanded/historical_coverage.csv"
 )
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(12, 5))
 
 ax.plot(
     coverage["year"],
     coverage["baseline_pct"],
     color=BLUE,
     marker="o",
-    linewidth=3,
+    linewidth=3.5,
     markersize=8,
     label="Modeling dataset",
 )
@@ -745,7 +737,7 @@ ax.plot(
     color=RED,
     marker="s",
     linestyle="--",
-    linewidth=2,
+    linewidth=2.5,
     markersize=6,
     label="Ticker recovery sensitivity",
 )
@@ -754,7 +746,7 @@ ax.axhline(
     100,
     color=GRAY,
     linestyle=":",
-    linewidth=2,
+    linewidth=2.5,
 )
 
 ax.fill_between(
@@ -786,12 +778,6 @@ ax.set_yticklabels(
 
 ax.set_ylabel("Historical observation coverage")
 
-ax.set_title(
-    "Historical coverage improves over time",
-    fontweight="bold",
-    color=NAVY,
-    pad=18,
-)
 
 ax.legend(
     loc="lower right",
@@ -799,7 +785,7 @@ ax.legend(
     fontsize=13,
 )
 
-ax.grid(axis="y", alpha=0.15)
+ax.grid(axis="y", alpha=0.28)
 ax.set_axisbelow(True)
 
 fig.text(
@@ -817,7 +803,7 @@ save(fig, "09_historical_coverage.png")
 
 # 10: Feature engineering expansion
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(13, 5))
 
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 6)
@@ -887,7 +873,7 @@ ax.text(
 )
 
 ax.text(
-    6, 0.25,
+    6, 0.18,
     "All predictors use information available "
     "by the current market close.",
     ha="center",
@@ -900,7 +886,7 @@ save(fig, "10_feature_expansion.png")
 
 # 11: Chronological experimental design
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(13, 5))
 
 ax.set_xlim(2013.5, 2026.5)
 ax.set_ylim(0, 5)
@@ -920,7 +906,7 @@ for start, width, color, label, years in partitions:
         height=0.8,
         color=color,
         edgecolor="white",
-        linewidth=2,
+        linewidth=2.5,
     )
 
     ax.text(
@@ -931,7 +917,7 @@ for start, width, color, label, years in partitions:
         va="center",
         fontsize=16,
         fontweight="bold",
-        color="white" if color != GRAY else NAVY,
+        color="white",
     )
 
     ax.text(
@@ -955,7 +941,7 @@ ax.text(
 ax.plot(
     [2016, 2026], [2.25, 2.25],
     color=NAVY,
-    linewidth=3,
+    linewidth=3.5,
 )
 
 ax.text(
@@ -976,7 +962,7 @@ ax.text(
 ax.plot(
     [2016, 2024], [1.25, 1.25],
     color=BLUE,
-    linewidth=3,
+    linewidth=3.5,
 )
 
 ax.text(
@@ -989,7 +975,7 @@ ax.text(
 ax.plot(
     [2024, 2026], [1.25, 1.25],
     color=GRAY,
-    linewidth=2,
+    linewidth=2.5,
     linestyle=":",
 )
 
@@ -1033,7 +1019,7 @@ forest = test.loc[
     & (test["configuration"] == "Optimized")
 ].iloc[0]
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(12, 5))
 
 metrics = ["accuracy", "recall", "f1"]
 
@@ -1074,12 +1060,6 @@ ax.set_xticks(positions, labels)
 ax.set_ylim(0, 100)
 ax.set_ylabel("Metric value (%)")
 
-ax.set_title(
-    "High accuracy can conceal poor predictive performance",
-    color=NAVY,
-    fontweight="bold",
-    pad=20,
-)
 
 ax.legend(
     loc="upper center",
@@ -1088,7 +1068,7 @@ ax.legend(
     fontsize=14,
 )
 
-ax.grid(axis="y", alpha=0.15)
+ax.grid(axis="y", alpha=0.28)
 ax.set_axisbelow(True)
 
 fig.text(
@@ -1114,7 +1094,7 @@ models = models.sort_values("average_precision")
 
 baseline_ap = benchmark["average_precision"]
 
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(9, 6))
 
 bars = ax.barh(
     models["model"],
@@ -1152,34 +1132,28 @@ lift = (
 ax.set_xlim(0, 0.36)
 ax.set_xlabel("Average precision (higher is better)")
 
-ax.set_title(
-    f"Random Forest exceeds random benchmark AP by {lift:.1f}%",
-    fontweight="bold",
-    color=NAVY,
-    pad=20,
-)
 
 ax.legend(
     loc="upper center",
-    bbox_to_anchor=(0.5, -0.19),
+    bbox_to_anchor=(0.5, -0.12),
     frameon=False,
     fontsize=14,
 )
 
-ax.grid(axis="x", alpha=0.15)
+ax.grid(axis="x", alpha=0.28)
 ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
 
 fig.text(
     0.5, 0.015,
-    "Independent test: 2024-2025 | "
+    "Independent test: 2024-2025\n"
     f"{int(forest[['tp', 'tn', 'fp', 'fn']].sum()):,} observations",
     ha="center",
     fontsize=14,
 )
 
-fig.tight_layout(rect=[0, 0.13, 1, 1])
+fig.tight_layout(rect=[0.01, 0.12, 0.99, 0.99])
 
 save(fig, "13_independent_test.png")
 
@@ -1264,7 +1238,7 @@ comparison = pd.DataFrame([
 
 comparison = comparison.sort_values("ap")
 
-fig, ax = plt.subplots(figsize=(13, 7))
+fig, ax = plt.subplots(figsize=(12, 6))
 
 bars = ax.barh(
     comparison["model"],
@@ -1292,21 +1266,15 @@ ax.bar_label(
 ax.set_xlim(0, 0.36)
 ax.set_xlabel("Average precision")
 
-ax.set_title(
-    "Expanded models achieve higher validation performance",
-    fontweight="bold",
-    color=NAVY,
-    pad=18,
-)
 
 ax.legend(
     loc="upper center",
-    bbox_to_anchor=(0.5, -0.19),
+    bbox_to_anchor=(0.5, -0.12),
     frameon=False,
     fontsize=13,
 )
 
-ax.grid(axis="x", alpha=0.15)
+ax.grid(axis="x", alpha=0.28)
 ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
@@ -1319,7 +1287,7 @@ fig.text(
     fontsize=14,
 )
 
-fig.tight_layout(rect=[0, 0.13, 1, 1])
+fig.tight_layout(rect=[0.01, 0.12, 0.99, 0.99])
 
 save(fig, "14_validation_comparison.png")
 
@@ -1345,7 +1313,7 @@ ax.scatter(
     trials["trial"],
     trials["value"],
     color=GRAY,
-    alpha=0.35,
+    alpha=0.55,
     s=18,
     label="Individual trials",
 )
@@ -1355,7 +1323,7 @@ ax.step(
     trials["best_so_far"],
     where="post",
     color=BLUE,
-    linewidth=3,
+    linewidth=3.5,
     label="Best result so far",
 )
 
@@ -1392,12 +1360,6 @@ ax.annotate(
 ax.set_xlabel("Hyperparameter trial")
 ax.set_ylabel("Mean walk forward average precision")
 
-ax.set_title(
-    f"{len(trials):,} trials across three chronological folds",
-    fontweight="bold",
-    color=NAVY,
-    pad=18,
-)
 
 ax.legend(
     loc="lower right",
@@ -1405,7 +1367,7 @@ ax.legend(
     fontsize=13,
 )
 
-ax.grid(alpha=0.15)
+ax.grid(alpha=0.28)
 ax.set_axisbelow(True)
 
 fig.text(

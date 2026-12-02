@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
@@ -12,8 +14,8 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 NAVY = "#142B45"
 BLUE = "#0072B2"
 ORANGE = "#D55E00"
-GRAY = "#999999"
-TEAL = "#009E73"
+GRAY = "#707070"
+TEAL = "#007A59"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -22,13 +24,17 @@ plt.rcParams.update({
     "axes.titleweight": "bold",
     "axes.titlecolor": NAVY,
     "axes.labelsize": 18,
+    "xtick.color": "#222222",
+    "ytick.color": "#222222",
+    "axes.labelcolor": "#222222",
+    "axes.edgecolor": "#222222",
     "axes.spines.top": False,
     "axes.spines.right": False,
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "savefig.facecolor": "white",
     "axes.axisbelow": True,
-    "grid.alpha": 0.18,
+    "grid.alpha": 0.28,
     "legend.frameon": False,
 })
 
@@ -37,8 +43,19 @@ def save(fig, filename, footer):
         0.5, 0.035, footer,
         ha="center", va="bottom", fontsize=13
     )
-    fig.tight_layout(rect=[0.01, 0.10, 0.99, 0.98])
-    fig.savefig(OUTPUT / filename, dpi=220, bbox_inches="tight")
+    if filename.startswith("18"):
+        bottom = 0.20
+    elif filename[:2] in {"16", "17", "20"}:
+        bottom = 0.14
+    else:
+        bottom = 0.10
+
+    if filename.startswith("18"):
+        fig.axes[0].set_position([0.09, 0.23, 0.48, 0.70])
+        fig.axes[1].set_position([0.59, 0.23, 0.38, 0.70])
+    else:
+        fig.tight_layout(rect=[0.01, bottom, 0.99, 0.98])
+    fig.savefig(OUTPUT / filename, dpi=300)
     plt.close(fig)
     print(f"Generated {filename}")
 
@@ -66,7 +83,7 @@ labels = [
     "Volatility",
 ]
 
-fig, ax = plt.subplots(figsize=(14, 6.5))
+fig, ax = plt.subplots(figsize=(7.2, 6))
 
 bars = ax.barh(
     labels,
@@ -76,11 +93,13 @@ bars = ax.barh(
 )
 
 ax.invert_yaxis()
+ax.tick_params(axis="y", labelsize=14)
+ax.tick_params(axis="x", labelsize=14)
+ax.xaxis.label.set_size(13)
 ax.axvline(0, color=NAVY, linewidth=1.5)
-ax.set_xlim(-8, 1.5)
+ax.set_xlim(-9, 2.5)
 ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100))
-ax.set_xlabel("Relative change in average precision")
-ax.set_title("Removing volatility causes the largest performance decline", pad=20)
+ax.set_xlabel("Relative change in AP")
 ax.grid(axis="x")
 
 for bar, value in zip(bars, values):
@@ -91,13 +110,13 @@ for bar, value in zip(bars, values):
         ha="left" if value >= 0 else "right",
         va="center",
         fontweight="bold",
-        fontsize=17
+        fontsize=14
     )
 
 save(
     fig,
     "16_feature_ablation.png",
-    "2023 validation | Each predictor group removed separately | Full model AP: 0.30916"
+    "2023 validation | Groups removed separately\nFull model AP: 0.30916"
 )
 
 
@@ -107,22 +126,22 @@ importance = pd.read_csv(SOURCE / "expanded_importance.csv")
 data = importance.nlargest(10, "normalized_gain").copy()
 
 names = {
-    "average_range_20": "Average price range (20 days)",
+    "average_range_20": "Average range (20 days)",
     "volatility_10": "Volatility (10 days)",
-    "downside_volatility_20": "Downside volatility (20 days)",
+    "downside_volatility_20": "Downside vol. (20 days)",
     "volatility_20": "Volatility (20 days)",
     "intraday_range": "Intraday price range",
     "volatility_5": "Volatility (5 days)",
-    "market_volatility_20": "Market volatility (20 days)",
-    "sma_deviation_10": "Moving average deviation (10 days)",
-    "sma_deviation_20": "Moving average deviation (20 days)",
-    "rsi_14": "Relative strength index (14 days)",
+    "market_volatility_20": "Market vol. (20 days)",
+    "sma_deviation_10": "MA deviation (10 days)",
+    "sma_deviation_20": "MA deviation (20 days)",
+    "rsi_14": "RSI (14 days)",
 }
 
 data["label"] = data["feature"].map(names)
 data["percentage"] = data["normalized_gain"] * 100
 
-fig, ax = plt.subplots(figsize=(14, 7.5))
+fig, ax = plt.subplots(figsize=(12, 6))
 
 bars = ax.barh(
     data["label"],
@@ -132,10 +151,12 @@ bars = ax.barh(
 )
 
 ax.invert_yaxis()
-ax.set_xlim(0, 24)
+ax.tick_params(axis="y", labelsize=14)
+ax.tick_params(axis="x", labelsize=14)
+ax.xaxis.label.set_size(13)
+ax.set_xlim(0, 27)
 ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100))
 ax.set_xlabel("Normalized average split gain")
-ax.set_title("Price range and volatility dominate feature importance", pad=20)
 ax.grid(axis="x")
 
 for bar, value in zip(bars, data["percentage"]):
@@ -145,13 +166,13 @@ for bar, value in zip(bars, data["percentage"]):
         f"{value:.1f}%",
         va="center",
         fontweight="bold",
-        fontsize=15
+        fontsize=16
     )
 
 save(
     fig,
     "17_feature_importance.png",
-    "Full 30 predictor XGBoost model | Top 10 predictors | Importance does not establish causation"
+    "Full 30 predictor model | Top 10 predictors\nImportance does not establish causation"
 )
 
 
@@ -168,22 +189,16 @@ reduction = (1 - after / before) * 100
 
 fig, (ax, side) = plt.subplots(
     1, 2,
-    figsize=(14, 7),
-    gridspec_kw={"width_ratios": [1.65, 1]}
+    figsize=(12, 6),
+    gridspec_kw={"width_ratios": [1.35, 1], "wspace": 0.08}
 )
 
-fig.suptitle(
-    "Calibration improves probability reliability",
-    fontsize=26,
-    fontweight="bold",
-    color=NAVY
-)
 
 ax.plot(
     [0, 0.5], [0, 0.5],
     linestyle=":",
     color=NAVY,
-    linewidth=2,
+    linewidth=2.5,
     label="Perfect calibration"
 )
 
@@ -245,7 +260,7 @@ side.axis("off")
 side.text(
     0.5, 0.77,
     f"{reduction:.1f}%",
-    fontsize=60,
+    fontsize=40,
     color=BLUE,
     fontweight="bold",
     ha="center",
@@ -255,15 +270,15 @@ side.text(
 side.text(
     0.5, 0.64,
     "Reduction in expected\ncalibration error",
-    fontsize=20,
+    fontsize=13,
     ha="center",
     transform=side.transAxes
 )
 
 side.text(
     0.5, 0.40,
-    f"{before * 100:.2f}%  →  {after * 100:.2f}%",
-    fontsize=26,
+    f"{before * 100:.2f}%  \u2192  {after * 100:.2f}%",
+    fontsize=20,
     fontweight="bold",
     color=NAVY,
     ha="center",
@@ -272,8 +287,8 @@ side.text(
 
 side.text(
     0.5, 0.20,
-    "Probability estimates improve\nwithout changing ranking performance.",
-    fontsize=16,
+    "Better probability estimates\nUnchanged ranking performance",
+    fontsize=13,
     ha="center",
     transform=side.transAxes
 )
@@ -308,7 +323,7 @@ lift = daily.loc[
     "lift"
 ].iloc[0]
 
-fig, ax = plt.subplots(figsize=(14, 6.8))
+fig, ax = plt.subplots(figsize=(12, 5))
 
 bars = ax.bar(
     labels,
@@ -327,7 +342,6 @@ ax.axhline(
 ax.set_ylim(0, 47)
 ax.set_ylabel("Observed gain rate")
 ax.yaxis.set_major_formatter(mtick.PercentFormatter(xmax=100))
-ax.set_title("More selective predictions identify higher gain rates", pad=20)
 ax.grid(axis="y")
 
 for bar, value, count in zip(bars, values, counts):
@@ -365,4 +379,60 @@ save(
     "July to December 2023 validation | Approximate daily selection fractions | Gain event: at least 1%"
 )
 
-print("Four final presentation figures generated.")
+# FIGURE 20: TOP FIVE FEATURE IMPORTANCE
+
+importance = pd.read_csv(SOURCE / "expanded_importance.csv")
+data = importance.nlargest(5, "normalized_gain").copy()
+
+names = {
+    "average_range_20": "Average range (20 days)",
+    "volatility_10": "Volatility (10 days)",
+    "downside_volatility_20": "Downside vol. (20 days)",
+    "volatility_20": "Volatility (20 days)",
+    "intraday_range": "Intraday price range",
+    "volatility_5": "Volatility (5 days)",
+    "market_volatility_20": "Market vol. (20 days)",
+    "sma_deviation_10": "MA deviation (10 days)",
+    "sma_deviation_20": "MA deviation (20 days)",
+    "rsi_14": "RSI (14 days)",
+}
+
+data["label"] = data["feature"].map(names)
+data["percentage"] = data["normalized_gain"] * 100
+
+fig, ax = plt.subplots(figsize=(7.2, 6))
+
+bars = ax.barh(
+    data["label"],
+    data["percentage"],
+    color=BLUE,
+    height=0.65
+)
+
+ax.invert_yaxis()
+ax.tick_params(axis="y", labelsize=12)
+ax.tick_params(axis="x", labelsize=12)
+ax.xaxis.label.set_size(13)
+ax.set_xlim(0, 27)
+ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100))
+ax.set_xlabel("Normalized average split gain")
+ax.grid(axis="x")
+
+for bar, value in zip(bars, data["percentage"]):
+    ax.text(
+        value + 0.3,
+        bar.get_y() + bar.get_height() / 2,
+        f"{value:.1f}%",
+        va="center",
+        fontweight="bold",
+        fontsize=14
+    )
+
+save(
+    fig,
+    "20_top_five_importance.png",
+    "Full 30 predictor model | Top 5 predictors\nImportance does not establish causation"
+)
+
+
+print("Five final presentation figures generated.")
