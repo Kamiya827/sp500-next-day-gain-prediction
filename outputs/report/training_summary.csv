@@ -1,0 +1,9 @@
+,value
+observations,739980
+tickers,516
+first_date,2016-02-02 00:00:00
+last_date,2022-12-29 00:00:00
+last_target_date,2022-12-30 00:00:00
+positive_count,181967
+negative_count,558013
+positive_rate,0.2459079975134463
