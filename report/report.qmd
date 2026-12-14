@@ -1,0 +1,255 @@
+---
+title: "Predicting Next-Day Stock Gains in the S&P 500"
+subtitle: "A Data Science and Machine Learning Investigation"
+author: ["Logan Leong (LYL31)", "Ariel Hadiyanto (ADH140)"]
+date: today
+date-format: "MMMM D, YYYY"
+bibliography: references.bib
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 11pt
+    geometry: margin=1in
+    tbl-cap-location: top
+    fig-cap-location: bottom
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{float}
+---
+
+```{python}
+#| label: setup
+#| include: false
+from pathlib import Path
+import pandas as pd
+from IPython.display import Markdown, display
+
+# Read committed summaries rather than rerunning model training.
+root = next(p for p in [Path.cwd(), *Path.cwd().parents]
+            if (p / "outputs" / "metrics").is_dir())
+outputs = root / "outputs"
+training = pd.read_csv(outputs / "report/training_summary.csv", index_col=0)
+assert int(training.loc["observations", "value"]) == 739980
+assert int(training.loc["tickers", "value"]) == 516
+
+# Format tables as Markdown with reproducible numeric precision.
+def show_table(frame):
+    rows = [list(map(str, frame.columns))] + frame.astype(str).values.tolist()
+    lines = ["| " + " | ".join(rows[0]) + " |",
+             "| " + " | ".join(["---"] * len(rows[0])) + " |"]
+    lines += ["| " + " | ".join(row) + " |" for row in rows[1:]]
+    display(Markdown("\n".join(lines)))
+```
+
+\begin{center}
+CSDS 133 — Case Western Reserve University — Fall 2026
+\end{center}
+
+# Abstract
+
+We investigate whether historical market data can predict next-session closing-price gains of at least 1% for S&P 500 constituents. We constructed a dataset of 1,100,462 stock-day observations across 571 ticker symbols from 2016 through 2025. We accounted for historical index membership, missing trading sessions and price quality issues before evaluating classification models chronologically. On the independent 2024–2025 test period, a random forest achieved average precision of 0.303 compared with a baseline of 0.242. Exploratory experiments on development data showed larger improvements from feature expansion than from additional hyperparameter tuning. Historical volatility was particularly informative, and probability calibration improved agreement between estimated probabilities and observed event frequencies. These findings demonstrate modest predictive information, but do not establish trading profitability or independent performance of the expanded models.
+
+# Introduction
+
+Both of us are interested in pursuing careers in finance, although our professional interests differ. Logan is primarily interested in quantitative research, while Ariel is more interested in investment banking. We saw this project as an opportunity to explore the intersection of data science, machine learning and financial markets while gaining practical experience that could inform our respective career paths.
+
+Rather than working with a preprocessed dataset or a predefined machine learning problem, we wanted to experience the process of conducting a financial data science investigation from the ground up. Logan's prior experience completing the Machine Learning Specialization offered by DeepLearning.AI and Stanford Online provided a foundation in supervised learning, classification and model evaluation. This project allowed us to build on that foundation and apply concepts introduced in CSDS 133, including data preparation, descriptive statistics, visualization and evaluation.
+
+Short-term stock movements present a challenging prediction problem. The efficient-market literature motivates examining whether historical information offers predictive value rather than assuming that such information can reliably produce profitable trades [@fama1970]. Our research question is: **Can historical stock returns, trading volume and volatility predict whether an S&P 500 constituent will experience a closing-price increase of at least 1% during the next trading session?** We chose a binary outcome instead of forecasting exact prices to make comparisons across securities and dates more interpretable.
+
+We obtained daily market records from Yahoo Finance through yfinance [@yfinance] and reconstructed historical membership to avoid restricting the sample to present-day constituents. We first evaluated models using six predictors, then investigated additional predictors, optimization and probability calibration. Our independent test showed modest ranking improvements over a constant-score benchmark, while subsequent exploratory experiments highlighted the importance of volatility and feature engineering. Our scope is event prediction, not the construction of a trading strategy.
+
+# Methods
+
+## Research workflow and data preparation
+
+Our workflow (@fig-workflow) separates data construction, baseline evaluation and exploratory model refinement. This separation is important because later experimentation repeatedly used the development period rather than the independent test set.
+
+![**Research workflow.** Follow the stages from data acquisition and preparation through baseline evaluation and exploratory refinement.](../outputs/figures/phase2/07_research_workflow.png){#fig-workflow width=65%}
+
+We downloaded daily open, high, low, close, adjusted close, volume, dividends and stock split records from January 2016 through December 2025 using yfinance with automatic adjustment disabled and corporate actions enabled. The processed files standardized dates, ticker symbols and numeric fields using pandas [@pandasdocs]. We rejected conflicting duplicate records, removed identical duplicates, and excluded missing or nonpositive open, high, low or close (OHLC) prices and missing or negative volume. We used split-adjusted close rather than dividend-adjusted close because the target measures price appreciation, not total shareholder return. We examined recorded split and dividend events to check this convention.
+
+Historical membership dates were obtained from the fja05680 historical S&P 500 dataset [@membership]. The reconstruction script also consulted online constituent and change tables for names and removal information, and recorded corrections for ticker changes and corporate reorganizations. Each ticker has membership intervals with an inclusive addition date and exclusive removal date; an open-ended interval represents continuing membership. We retained observations active on the prediction date and checked for overlapping intervals. This reduces, but does not eliminate, survivorship bias because historical prices for former constituents are incomplete. For example, restricting a 2016 sample to companies still in the index in 2025 would omit firms that were subsequently removed. We also investigated ticker recovery mappings separately as a coverage sensitivity analysis.
+
+Before constructing features, we excluded zero-volume observations, truncated unreliable histories for AMCR and SW, and excluded PARA under documented price-quality rules. We used the XNYS exchange calendar provided by Exchange Calendars [@exchangecalendars] to distinguish legitimate closures from missing prices on scheduled sessions. A missing scheduled session invalidates affected return windows and next-session targets; weekends and market holidays do not. For example, a Friday-to-Monday return is valid when both are consecutive scheduled sessions, whereas a missing Monday price cannot be replaced by Tuesday’s price. After constructing targets and predictors, we filtered by membership and removed incomplete modeling observations. The final dataset was checked for duplicate ticker-date keys.
+
+### Target and original predictors
+
+Let $C_{i,t}$ denote the closing price of stock $i$ on trading session $t$, and $V_{i,t}$ its trading volume. The target is
+
+$$y_{i,t}=\mathbf{1}\left[\frac{C_{i,t+1}}{C_{i,t}}-1\geq 0.01\right].$$
+
+Here $t+1$ is the next scheduled exchange session, not simply the next available row. Missing next-session prices produce missing targets. Exchange-calendar checks also distinguish legitimate market closures from missing observations.
+
+The original six predictors are four historical returns, relative volume and volatility:
+
+$$r_{i,t}^{(k)}=\frac{C_{i,t}}{C_{i,t-k}}-1,\quad k\in\{1,5,10,20\},$$
+
+$$RV_{i,t}=\frac{V_{i,t}}{\frac{1}{20}\sum_{j=1}^{20}V_{i,t-j}},$$
+
+$$\sigma_{i,t}=\sqrt{\frac{1}{19}\sum_{j=0}^{19}(r_{i,t-j}^{(1)}-\bar r_{i,t})^2},$$
+
+where $\bar r_{i,t}$ is the mean of the 20 most recent daily returns. Relative volume excludes current volume from its denominator, while volatility includes the current session's return. Features require consecutive exchange sessions.
+
+
+Here $k$ is the return horizon in sessions and $j$ indexes past sessions; the indicator is one when its condition holds and zero otherwise. All predictors use information available by the current close.
+
+## Expanded predictors and exploratory analysis
+
+Phase 2 added 24 predictors to the original six. These transformations express price movements and trading activity on more comparable scales across stocks with different prices and typical volumes. These included intraday return, overnight gap, price range and close location; relative strength index, moving-average deviations and momentum acceleration; shorter volatility windows, downside volatility and average range; relative volume and volume changes; historical gain frequencies; and market context and cross-sectional ranks. Market return was calculated as the mean daily return of available stocks, not as the official capitalization-weighted S&P 500 return. Cross-sectional ranks describe a stock's position among available observations on the same date.
+
+For the final report we conducted a retrospective exploratory analysis restricted to the original training partition. We calculated descriptive statistics, annual event frequencies, Pearson correlations and conditional event rates in ten approximately equal-sized groups for each predictor. Decile grouping allows us to examine nonlinear relationships that a single linear correlation may obscure. The event rate within a group is its positive-label count divided by its observation count. The analysis script verifies complete finite predictors, unique keys, binary targets and chronological boundaries. These retrospective results describe the training population; they are not evidence that every observed pattern informed the original model design.
+
+## Experimental design
+
+We used 2016–2022 for training, 2023 for validation and 2024–2025 for independent Phase 1 testing. A random split could train on observations from dates later than those being evaluated, unlike a prospective prediction setting. Observations whose target dates cross partition boundaries were excluded. Phase 1 contains 739,980 training, 117,641 validation and 241,896 test observations, totaling 1,099,517 after partitioning (945 fewer than the full modeling dataset). We compared logistic regression, decision trees and random forests. Logistic regression models log odds as a linear function of predictors [@hosmer2013]; decision trees recursively partition observations [@breiman1984]; random forests aggregate randomized trees [@breiman2001]. Classification thresholds were selected on validation data by maximizing F1 over thresholds from 0.05 to 0.95 in increments of 0.01. The final model was selected primarily by average precision.
+
+Phase 2 investigated gradient-boosted trees using XGBoost [@chen2016; @xgboostdocs] with 739,960 training and 117,641 validation observations. We conducted 300 six-feature and 500 expanded-feature optimization trials using Optuna [@akiba2019; @optunadocs] on an NVIDIA RTX 5070 graphics processing unit (GPU). Each trial used three expanding chronological folds with evaluation years 2020, 2021 and 2022. We compared feature groups by removing them or fitting them alone, and compared ensembles of candidate models. Feature importance was measured using normalized average split gain, not causal effects. The 2024–2025 test period was not used for these experiments.
+
+## Evaluation and probability calibration
+
+Let TP, FP, TN and FN denote true positives, false positives, true negatives and false negatives. Accuracy is $(TP+TN)/(TP+FP+TN+FN)$, precision is $TP/(TP+FP)$, recall is $TP/(TP+FN)$ and F1 is $2TP/(2TP+FP+FN)$. We use zero precision when no positive predictions are made. Average precision (AP) summarizes precision across increasing recall levels:
+
+$$AP=\sum_m (R_m-R_{m-1})P_m,$$
+
+where $P_m$ and $R_m$ are precision and recall at the $m$th distinct score threshold, ordered from highest to lowest, with $R_0=0$. The constant-score benchmark equals the positive event prevalence. The area under the receiver operating characteristic curve (ROC-AUC) measures the ability to rank positive observations above negative ones, counting ties as half. We emphasize AP because positive events are less frequent than negative events [@saito2015].
+
+We compared Platt scaling and isotonic regression on the selected 25-feature model. Platt scaling fits a logistic transformation of the original probability's log odds; isotonic regression fits a nondecreasing mapping [@niculescu2005]. Calibration used January–June 2023 (57,889 observations), excluding targets crossing the July boundary, and evaluation used July–December (59,279 observations). For probabilities $p_i$ and binary outcomes $y_i$, the Brier score is $N^{-1}\sum_{i=1}^{N}(p_i-y_i)^2$, where $N$ is the evaluation count. Expected calibration error (ECE) is the weighted mean absolute difference between average predicted probability and observed event rate across ten equal-width probability bins. We also compared logarithmic loss and ranking metrics.
+
+For selective prediction, we ranked available stocks within each evaluation date and selected approximately the highest 10%, 5% and 1%. Coverage is the selected fraction of all observations, and lift is selected event frequency divided by the overall event frequency. Daily selection avoids requiring knowledge of future dates' scores.
+
+# Results
+
+## Dataset and exploratory findings
+
+@tbl-attrition reports the dataset construction counts. Of 1,405,684 processed observations, 78.29% remained. The final dataset contains 571 ticker symbols, 268,831 positive events (24.43%) and no duplicate ticker-date keys.
+
+```{python}
+#| label: tbl-attrition
+#| tbl-cap: "Observation counts after each preparation stage."
+#| output: asis
+attrition = pd.read_csv(root / "presentation/figure_data/data_attrition.csv")
+attrition.columns = ["Stage", "Retained", "Removed"]
+for col in ["Retained", "Removed"]:
+    attrition[col] = attrition[col].map(lambda x: f"{x:,}")
+show_table(attrition)
+```
+
+The training partition contains 739,980 observations across 516 tickers and has an event rate of 24.59%. Annual rates range from 16.81% in 2017 to 31.58% in 2020 (@fig-annual). Daily returns have a mean of 0.0505%, standard deviation of 2.15%, and first and 99th percentiles of -5.91% and 5.96%. Relative volume and volatility are right-skewed, with skewness of 7.81 and 3.33, respectively.
+
+![**Annual training event rates.** Each point represents the proportion of stock-day observations meeting the target in the indicated year.](../outputs/figures/report/annual_event_rate.png){#fig-annual width=70%}
+
+@fig-returns shows higher event rates in the extreme historical return deciles than in the middle deciles across all four horizons. The lowest one-day return decile has a 33.69% event rate, compared with 29.59% in the highest decile. In @fig-risk, volatility event rates rise from 12.54% to 37.74%, while relative volume event rates rise from 22.06% to 28.77%. Five- and ten-day returns have Pearson correlation 0.681; ten- and twenty-day returns have correlation 0.689. Relative volume and volatility have correlation 0.012.
+
+![**Historical returns and next-session gain frequency.** Each line shows the observed event rate within ten approximately equal-sized groups for one return horizon; the dashed line marks the overall training event rate.](../outputs/figures/report/historical_return_event_rates.png){#fig-returns width=68%}
+
+::: {#fig-risk layout-ncol=2}
+![Volatility deciles.](../outputs/figures/report/volatility_20_event_rates.png){#fig-vol}
+
+![Relative volume deciles.](../outputs/figures/report/relative_volume_20_event_rates.png){#fig-volume}
+
+**Conditional gain frequencies.** Each panel groups training observations by increasing predictor decile and shows the proportion meeting the target. Dashed lines mark the training event rate.
+:::
+
+@fig-distribution displays the central 98% of daily returns alongside the predictor correlation matrix. The return distribution has a median of 0.0758%, while the full observed range extends from -53.86% to 43.97%. The histogram excludes the outer percentiles for readability, not from the numerical analysis.
+
+::: {#fig-distribution layout="[[1, 1.25]]"}
+![Daily returns.](../outputs/figures/report/return_distribution.png){#fig-hist}
+
+![Pearson correlations.](../outputs/figures/report/feature_correlations.png){#fig-corr}
+
+**Training distributions and correlations.** The left panel shows the central return distribution; the right panel shows pairwise linear correlations among the six predictors.
+:::
+
+## Phase 1: Independent evaluation
+
+On validation data, random forest AP was 0.298900, compared with 0.297186 for logistic regression and a prevalence benchmark of 0.239695. The random forest was selected with threshold 0.20. @tbl-test presents independent test results. The forest's AP exceeds the benchmark by 25.4% relative. At the selected threshold, precision is 26.59%, recall is 81.43% and accuracy is 41.22%. The all-negative benchmark achieves 75.85% accuracy but zero recall. It correctly labels many negative observations without identifying a single gain event.
+
+```{python}
+#| label: tbl-test
+#| tbl-cap: "Independent test metrics, 2024–2025 (241,896 observations); classifier thresholds selected on validation data."
+#| output: asis
+results = pd.read_csv(outputs / "metrics/test_comparison.csv")
+rows = results.loc[results.configuration.eq("Optimized") | results.model.eq("All Negative"),
+                   ["model", "threshold", "accuracy", "precision", "recall", "f1", "average_precision", "roc_auc"]].copy()
+rows.columns = ["Model", "Cutoff", "Acc.", "Prec.", "Recall", "F1", "AP", "AUC"]
+rows["Model"] = rows["Model"].replace({"Logistic Regression": "Logistic", "Decision Tree": "Tree", "Random Forest": "Forest"})
+for col in rows.columns[1:]:
+    rows[col] = rows[col].map(lambda x: f"{x:.6f}" if col in ["AP", "AUC"] else f"{x:.3f}")
+show_table(rows)
+```
+
+## Phase 2: Exploratory development results
+
+@fig-models compares validation AP across model configurations. The six-feature GPU-optimized XGBoost achieved 0.298588; expanded untuned XGBoost achieved 0.308611 and expanded tuned XGBoost achieved 0.309162. Removing the market feature group yielded the selected 25-feature model at 0.310562. The best ensemble reached 0.310645. Compared with the untuned six-feature XGBoost (0.299104), the untuned expanded model gained 0.009507 AP; subsequent expanded-model tuning gained 0.000551. These are observed configuration differences, not isolated causal effects. Removing volatility reduced AP by 6.67% relative to the full expanded model; the eight-feature volatility-only model reached 0.309408.
+
+![**Exploratory model comparison.** Compare validation average precision across model configurations and the prevalence reference.](../outputs/figures/phase2/01_model_performance.png){#fig-models width=75%}
+
+The ablation results and feature importance in @fig-ablation provide complementary descriptions of the expanded model. In the full 30-feature model, average intraday range over 20 sessions, ten-session volatility, downside volatility and twenty-session volatility account for 64.61% of normalized split gain combined. Removing volatility produces the largest AP reduction among the tested feature-group removals.
+
+::: {#fig-ablation layout="[[1, 1.25]]"}
+![Feature-group ablation.](../outputs/figures/phase2/03_feature_ablation.png){#fig-ablation-panel}
+
+![Feature importance.](../outputs/figures/phase2/04_feature_importance.png){#fig-importance-panel}
+
+**Expanded model diagnostics.** Compare validation performance across feature subsets and the relative split-gain importance of predictors.
+:::
+
+On the second half of 2023, Platt scaling reduced ECE from 1.27% to 0.50%, with unchanged AP and ROC-AUC. Isotonic regression reached 0.42% ECE but had worse Brier score, logarithmic loss and AP than Platt scaling. @fig-calibration compares predicted and observed frequencies. The uncalibrated Brier score was 0.168370, compared with 0.168024 after Platt scaling.
+
+![**Probability calibration.** Compare mean predicted probabilities with observed event frequencies; the diagonal represents perfect calibration.](../outputs/figures/phase2/05_calibration_reliability.png){#fig-calibration width=48%}
+
+Daily selection results (@tbl-selection) show increasing event frequency as coverage decreases. Selecting approximately the highest 1% yielded 226 events among 625 selections (36.16%), compared with 22.12% overall, a lift of 1.63.
+
+```{python}
+#| label: tbl-selection
+#| tbl-cap: "Daily selective prediction, July–December 2023."
+#| output: asis
+selection = pd.read_csv(outputs / "gpu/expanded/confidence_daily_selection.csv")
+rows = selection[["daily_top_fraction", "observations", "coverage", "precision", "lift"]].copy()
+rows.columns = ["Daily top", "Count", "Coverage", "Event rate", "Lift"]
+for col in ["Daily top", "Coverage", "Event rate"]:
+    rows[col] = rows[col].map(lambda x: f"{x:.2%}")
+rows["Lift"] = rows["Lift"].map(lambda x: f"{x:.2f}")
+show_table(rows)
+```
+
+# Discussion
+
+Our independent test provides evidence that historical market information contains some predictive signal for the specified event, although discrimination remains modest. Logistic regression performed nearly as well as the random forest, illustrating why simple baselines matter. The expanded-feature comparisons also helped us distinguish improving the representation of data from optimizing an algorithm. In our experiments, additional features contributed more than further tuning, and the selected model offered nearly the same AP as the best ensemble without combining multiple models.
+
+The exploratory analysis helped us understand why volatility was informative. A stock with greater price variability has more opportunity to exceed a fixed positive threshold, but it may also experience larger negative movements. Volatility is therefore not necessarily a directional signal. The higher gain frequencies at both extremes of historical returns may partly reflect this relationship; they do not independently establish momentum or mean reversion. Relative volume showed a weaker association with the target, and the correlations between overlapping return windows illustrate how predictors can contain redundant information.
+
+Calibration addresses a different question from ranking: whether a predicted probability corresponds to an observed event frequency. The improved calibration and higher event frequency among selected stocks illustrate how a model can be evaluated beyond accuracy. However, selecting fewer stocks reduces coverage, and even a calibrated probability of a 1% gain does not determine expected return. Our target treats all outcomes below 1% alike, regardless of the magnitude of losses. Transaction costs, execution timing and downside risk were not modeled.
+
+The GPU enabled a larger search, but the modest tuning gains taught us that computational resources alone do not guarantee better predictions. This project also changed how we approached descriptive statistics. A mean return alone obscures the spread and tails of the distribution, while conditional event rates reveal nonlinear patterns that a single Pearson correlation cannot describe. We learned to use visualizations and numerical summaries together, and to distinguish an observed association from a causal explanation.
+
+Data preparation was a central part of our learning experience. A large dataset can still contain unreliable records, incomplete histories and misleading gaps. Historical membership reconstruction reduces survivorship bias but cannot recover all former constituents' prices. Ticker mappings and quality exclusions rely on assumptions that have not been independently verified against comprehensive exchange records. Annual event rates also vary considerably, indicating that performance may depend on market conditions.
+
+Phase 2 findings remain exploratory because we repeatedly used 2023 for model selection, and the calibration evaluation period was also part of that development period. The original test results cannot be attributed to the expanded model. Observations are dependent across stocks and dates, and we did not establish statistical significance for differences among models. Future research should use a new independent chronological test period, improve historical coverage, quantify uncertainty with dependence-aware methods and evaluate economic outcomes under realistic execution assumptions.
+
+# Conclusion
+
+This project allowed us to connect data preparation, exploratory analysis and supervised learning in a financial research setting. Historical market information provided modest predictive value for next-session gains of at least 1% on the independent test period. Exploratory experiments highlighted the importance of feature engineering and volatility, while calibration improved the interpretation of predicted probabilities. These results do not establish trading profitability or independent performance of the expanded models. Future work should prioritize independent evaluation, more complete historical data and uncertainty estimation before considering practical financial applications.
+
+# Roles
+
+Throughout this project, we divided our responsibilities based on our respective interests and technical strengths while collaborating on the overall research direction and interpretation of our findings.
+
+Logan primarily worked on data cleaning, feature engineering, model development and evaluation. He also led the GPU-accelerated experiments, including hyperparameter optimization, feature ablation and probability calibration.
+
+Ariel primarily worked on reconstructing historical S&P 500 membership, organizing our research findings and developing the project presentation.
+
+We worked together on project planning, exploratory analysis, financial interpretation and communicating our findings. Although we focused on different aspects of the project, we regularly discussed our progress and methodological decisions to ensure that our individual work contributed to our shared research objectives.
+
+# References
+
+::: {#refs}
+:::
